@@ -110,17 +110,44 @@ p { margin: 0; }
 .link.youth { color: var(--blue-ink); }
 
 /* ---------- route picker ---------- */
-.route-screen { background: var(--orange); color: var(--white); min-height: 100dvh; padding-block: 36px 24px; display: flex; flex-direction: column; gap: 20px; }
-.route-screen h1 { font-size: 40px; font-weight: 700; letter-spacing: .08em; text-align: center; }
-.route-screen .lead { text-align: center; font-size: 17px; }
-.route-cards { display: flex; flex-direction: column; gap: 14px; }
-.route-card { background: var(--surface); color: var(--ink); border-radius: 24px; padding: 16px; display: flex; gap: 14px; align-items: center; box-shadow: 0 6px 20px rgba(0, 0, 0, .25); }
-.route-card .mascot { width: 84px; height: 91px; flex: none; }
-.route-card .rc-body { flex: 1; min-width: 0; display: flex; flex-direction: column; gap: 6px; }
-.route-card h2 { font-size: 22px; }
-.route-card .btn { align-self: stretch; }
-.route-foot { margin-top: auto; display: flex; flex-direction: column; gap: 8px; align-items: center; text-align: center; font-size: 13px; }
+.route-screen { position: relative; overflow: hidden; min-height: 100dvh; color: var(--white); padding-block: 28px 24px; display: flex; flex-direction: column; gap: 22px;
+  background: radial-gradient(circle at 15% 0%, #ffa94d 0, rgba(255, 169, 77, 0) 42%), radial-gradient(circle at 100% 35%, #e8590c 0, rgba(232, 89, 12, 0) 48%), linear-gradient(180deg, #B85208 0%, #7c2d03 100%); }
+.route-screen > * { position: relative; z-index: 1; }
+.route-screen > .deco { position: absolute; inset: 0; z-index: 0; pointer-events: none; }
+.deco i { position: absolute; display: block; border-radius: 6px; background: rgba(255, 255, 255, .16); box-shadow: 0 4px 0 rgba(0, 0, 0, .18); animation: drift 7s ease-in-out infinite; }
+@keyframes drift { 50% { transform: translateY(-14px) rotate(12deg); } }
+.hero { display: flex; flex-direction: column; align-items: center; gap: 8px; text-align: center; }
+.hero-bubble { position: relative; background: #fff; color: var(--ink); font-weight: 600; font-size: 15px; padding: 8px 16px; border-radius: 16px; box-shadow: 0 4px 0 rgba(0, 0, 0, .25); margin-bottom: 8px; }
+.hero-bubble::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 14px; height: 14px; background: #fff; transform: translateX(-50%) rotate(45deg); }
+.hero-fox { position: relative; width: 150px; }
+.hero-fox .mascot { width: 150px; height: 163px; animation: floaty 3.4s ease-in-out infinite; filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .25)); }
+.hero-shadow { position: absolute; left: 50%; bottom: -8px; width: 100px; height: 16px; border-radius: 50%; background: rgba(0, 0, 0, .35); transform: translateX(-50%); filter: blur(3px); animation: shadowpulse 3.4s ease-in-out infinite; }
+@keyframes floaty { 50% { transform: translateY(-12px); } }
+@keyframes shadowpulse { 50% { transform: translateX(-50%) scale(.75); opacity: .6; } }
+.logo { font-size: 60px; font-weight: 700; letter-spacing: .04em; margin-top: 10px; color: #fff;
+  text-shadow: 0 1px 0 #d9d2cc, 0 2px 0 #c9c0b8, 0 3px 0 #b9aea4, 0 4px 0 #a99c90, 0 5px 0 #7c2d03, 0 6px 0 #6b2602, 0 7px 0 #5a2002, 0 14px 16px rgba(0, 0, 0, .45); }
+.logo span { color: var(--gold-fill); }
+.route-screen .lead { font-size: 17px; max-width: 30ch; }
+.how { list-style: none; margin: 0; padding: 0; display: flex; justify-content: center; gap: 10px; }
+.how li { display: inline-flex; align-items: center; gap: 6px; padding: 6px 14px; border-radius: 99px; background: rgba(0, 0, 0, .25); font-weight: 600; font-size: 14px; box-shadow: 0 3px 0 rgba(0, 0, 0, .25); }
+.how .ic { width: 18px; height: 18px; color: var(--gold-fill); }
+.route-cards { display: flex; flex-direction: column; gap: 20px; perspective: 900px; }
+.route-card { background: var(--surface); color: var(--ink); border-radius: 24px; overflow: hidden; display: flex; flex-direction: column; box-shadow: 0 8px 0 rgba(0, 0, 0, .3), 0 20px 30px rgba(0, 0, 0, .35); transform: rotateX(2deg); transform-origin: 50% 100%; transition: transform .15s; }
+.route-card:hover, .route-card:focus-within { transform: translateY(-4px) rotateX(0); }
+.thumb { display: block; width: 100%; height: 120px; }
+.rc-body { padding: 14px 16px 16px; display: flex; flex-direction: column; gap: 10px; }
+.rc-top { display: flex; align-items: center; gap: 12px; }
+.rc-top .mascot { width: 52px; height: 57px; flex: none; }
+.rc-top h2 { font-size: 22px; }
+.rc-feats { display: flex; flex-wrap: wrap; gap: 6px; }
+.rc-feats span { display: inline-flex; gap: 4px; align-items: center; padding: 3px 10px; border-radius: 99px; font-size: 12px; font-weight: 600; background: var(--surface-2); }
+.rc-feats .ic { width: 14px; height: 14px; }
+.youth-c .rc-feats span { background: var(--blue-soft); color: var(--blue-ink); }
+.adult-c .rc-feats span { background: var(--magenta-soft); color: var(--magenta-ink); }
+.route-foot { margin-top: auto; display: flex; flex-direction: column; gap: 10px; align-items: center; text-align: center; font-size: 13px; }
 .route-foot .link { color: var(--white); }
+.btn-resume { background: rgba(255, 255, 255, .95); color: var(--orange); }
+@media (prefers-reduced-motion: reduce) { .deco i, .hero-fox .mascot, .hero-shadow { animation: none !important; } .route-card { transition: none; } }
 
 /* ---------- tab bar ---------- */
 .tabbar {
@@ -159,6 +186,32 @@ p { margin: 0; }
 .start-marker::after { content: ''; position: absolute; left: 50%; bottom: -7px; width: 10px; height: 10px; background: var(--surface); border-right: 2px solid var(--blue-line); border-bottom: 2px solid var(--blue-line); transform: translateX(-50%) rotate(45deg); }
 .path-pixel { position: absolute; left: -62px; top: 4px; width: 56px; }
 @keyframes bounce { 50% { transform: translateY(-6px); } }
+
+
+/* ---------- illustrated unit maps (same look as the Study Den maps) ---------- */
+.mapframe { border: 3px solid #d5c7a8; border-radius: 18px; overflow: hidden; background: #171d36; box-shadow: 0 8px 28px rgba(0, 0, 0, .28); }
+.maphead { padding: 12px 16px; color: #fff; border-bottom: 3px solid #d5c7a8; }
+.maphead .eyebrow { color: rgba(255, 255, 255, .92); }
+.maphead h2 { font-size: 20px; text-transform: uppercase; letter-spacing: .04em; }
+.maphead p { font-size: 13px; font-style: italic; color: #fff; margin-top: 2px; }
+.map { position: relative; width: 100%; }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; }
+.map .node-wrap { position: absolute; width: 132px; transform: translate(-50%, -34px); gap: 4px; }
+.map .node { border: 5px solid #4a3027; width: 64px; height: 64px; }
+.map .node.available { border-color: #ffd43b; }
+.map .node.complete { border-color: #145c33; }
+.map .node.locked { border-color: #5b6480; background: #aab2c7; color: #38251b; }
+.map .node-label { color: #fff; text-shadow: 0 0 3px #1a1330, 0 0 3px #1a1330, 0 1px 4px #1a1330, 0 0 6px #1a1330; font-size: 13px; }
+.map .path-pixel { left: -64px; top: 2px; width: 52px; }
+.map .path-pixel.r { left: auto; right: -64px; }
+.mstar { font-size: 40px; text-anchor: middle; fill: #ffd43b; stroke: #b66a14; stroke-width: 3; opacity: .3; }
+.mstar.on { opacity: 1; filter: drop-shadow(0 0 6px #ffd43b); }
+.goal { opacity: .65; filter: grayscale(.55); }
+.goal.on { opacity: 1; filter: drop-shadow(0 0 10px #ffd43b); }
+.legend { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 6px 14px; padding: 10px; font-size: 12px; color: #fff; }
+.legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.legend .ic { width: 14px; height: 14px; }
+.main > .mapframe + .mapframe { margin-top: 4px; }
 
 /* ---------- mascot animation ---------- */
 .mascot { display: block; overflow: visible; }
@@ -315,6 +368,8 @@ details.alt ul { margin: 4px 0 0; padding-left: 18px; }
 .lrow b { display: block; font-size: 15px; }
 .lrow .st { font-size: 11px; font-weight: 700; letter-spacing: .05em; text-transform: uppercase; color: var(--muted); }
 .lrow .btn { min-height: 44px; padding: 6px 16px; font-size: 14px; flex: none; }
+.lrow .actions { display: flex; flex-wrap: wrap; justify-content: flex-end; gap: 6px; }
+.lrow .actions .btn { padding-inline: 12px; }
 .radio { width: 24px; height: 24px; border-radius: 50%; border: 2px solid var(--muted); flex: none; display: grid; place-items: center; color: #fff; }
 .radio.done { background: var(--magenta); border-color: var(--magenta-line); }
 .radio .ic { width: 14px; height: 14px; }
@@ -337,8 +392,15 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
 .adult .feedback.bad { background: var(--red-soft); color: var(--red-ink); }
 .pcard { border-radius: 12px; border: 1px dashed var(--line); padding: 16px; text-align: center; display: flex; flex-direction: column; gap: 10px; align-items: center; }
 .pcard.ready { border: 2px solid var(--magenta-line); background: var(--magenta-soft); color: var(--magenta-ink); }
-.cert { background: #fff; color: #1B2437; border: 6px double #22103A; padding: 28px 18px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; }
-.cert h1 { font-size: 24px; letter-spacing: .04em; color: #22103A; }
+.cert { position: relative; overflow: hidden; background: linear-gradient(145deg, #fffdf6, #fff); color: #1B2437; border: 8px double #76512f; padding: 34px 20px; text-align: center; display: flex; flex-direction: column; gap: 12px; align-items: center; box-shadow: inset 0 0 0 5px #f4e3ba; }
+.cert::before, .cert::after { content: '★'; position: absolute; top: 12px; color: #b98524; font-size: 26px; }
+.cert::before { left: 18px; }
+.cert::after { right: 18px; }
+.cert h1 { font-size: 26px; letter-spacing: .04em; color: #402943; }
+.cert .cert-course { max-width: 34ch; font-size: 17px; }
+.cert .cert-seal { display: grid; place-items: center; width: 52px; height: 52px; border: 3px solid #b98524; border-radius: 50%; color: #76512f; }
+.cert .cert-seal .ic { width: 28px; height: 28px; }
+.cert-actions { display: flex; flex-wrap: wrap; gap: 10px; }
 .cert .who { font-size: 26px; font-weight: 700; border-bottom: 2px solid #C2008F; padding: 0 12px 4px; min-width: 60%; min-height: 1.5em; overflow-wrap: anywhere; }
 .cert .mascot { width: 64px; height: 70px; }
 .field { display: flex; flex-direction: column; gap: 6px; }
@@ -361,17 +423,80 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
   body { background: #fff; }
   .shell { box-shadow: none; max-width: none; }
   .no-print, .tabbar, .atop, .ahead { display: none !important; }
-  .cert { border-width: 6px; }
+  .cert { border-width: 8px; box-shadow: none; break-inside: avoid; }
 }
 
 .flip { transform: scaleX(-1); }
+/* ---------- 3D map elements ---------- */
+.scn3d { filter: drop-shadow(0 6px 0 rgba(0, 0, 0, .32)) drop-shadow(0 12px 8px rgba(0, 0, 0, .28)); }
+.gate3d { filter: drop-shadow(0 8px 0 rgba(0, 0, 0, .4)) drop-shadow(0 14px 8px rgba(0, 0, 0, .35)); }
+.goal { filter: grayscale(.55) drop-shadow(0 8px 0 rgba(0, 0, 0, .45)) drop-shadow(0 14px 8px rgba(0, 0, 0, .3)); }
+.goal.on { filter: drop-shadow(0 0 12px #ffd43b) drop-shadow(0 8px 0 rgba(0, 0, 0, .45)) drop-shadow(0 14px 8px rgba(0, 0, 0, .3)); }
+.mstar { filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .45)); }
+.mstar.on { filter: drop-shadow(0 4px 0 #8a4a0b) drop-shadow(0 0 8px #ffd43b); }
+.map .node { --nc: #1b86d6; --nd: #084F86; position: relative; width: 66px; height: 66px;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .75) 0, rgba(255, 255, 255, 0) 38%), radial-gradient(circle at 50% 100%, rgba(0, 0, 0, .28) 0, rgba(0, 0, 0, 0) 60%), var(--nc);
+  box-shadow: 0 2px 0 var(--nd), 0 4px 0 var(--nd), 0 6px 0 var(--nd), 0 8px 0 var(--nd), 0 10px 0 var(--nd), 0 18px 14px rgba(0, 0, 0, .5), inset 0 -5px 8px rgba(0, 0, 0, .22);
+  transform: translateY(-5px); transition: transform .12s, box-shadow .12s; }
+.map .node.available { --nc: #1b86d6; --nd: #084F86; }
+.map .node.complete { --nc: #ffd23a; --nd: #a87800; color: var(--plum); }
+.map .node.locked { --nc: #b9c0d3; --nd: #646c88; }
+.adult .map .node.available { --nc: #e0189f; --nd: #8F0069; }
+.map .node:hover { transform: translateY(-9px); }
+.map .node:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--nd), 0 4px 0 var(--nd), 0 8px 8px rgba(0, 0, 0, .5), inset 0 -5px 8px rgba(0, 0, 0, .22); }
+.map .node::after { content: ''; position: absolute; left: 50%; bottom: -26px; width: 56px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, .38); transform: translateX(-50%); filter: blur(3px); z-index: -1; }
+.map .node-label { transform: translateY(8px); }
+.map .start-marker { top: -38px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+.mapframe { box-shadow: 0 6px 0 #a89268, 0 16px 28px rgba(0, 0, 0, .35); }
+.adult .mapframe { margin-bottom: 4px; }
+@media (prefers-reduced-motion: reduce) { .map .node { transition: none; } }
+
 .youth .ahead .back { color: var(--blue-ink); }
 .ahead .back { background: none; border: 0; }
+.adult .mapframe { border-color: #72543e; background: #241a1e; }
+.adult .maphead { background: #4b2932 !important; border-color: #b89a73; }
+.adult .map .node.available { --nc: #b4773b; --nd: #633d27; }
+.adult .map .node.complete { --nc: #d7b85b; --nd: #80621d; }
+.adult .map .node { border-color: #3a2524; }
+.adult .map .node-label { max-width: 140px; }
+.adult .map .start-marker { color: #522d31; border-color: #d5b875; }
+.adult .mapframe .legend { background: #38252a; }
+.mapframe { border: 3px solid #4a6382; background: #73c9ec; }
+.mapframe .map { background: linear-gradient(#79d6f5, #e1f7ff 58%, #90d873); }
+.map > svg { overflow: hidden; }
+.map .node-wrap { z-index: 1; }
+.map .node { border-radius: 24px 24px 20px 20px; border: 3px solid #fff3bd; }
+.map .node.available { border-color: #fff4bf; }
+.map .node.complete { border-color: #fff9d8; }
+.map .node-label { padding: 3px 6px; border-radius: 8px; background: rgba(31, 51, 79, .76); }
+.mapframe .maphead { background: #266d49; }
+.adult .mapframe { border-color: #4a6382; background: #73c9ec; }
+.adult .maphead { background: #266d49 !important; border-color: #b89a73; }
+.adult .mapframe .legend { background: #275a48; }
+.adult .map .node.available { --nc: #e85d39; --nd: #9c3527; }
+.adult .map .node.complete { --nc: #ffd23a; --nd: #a87800; }
+.adult .map .node-label { max-width: 140px; }
+.adult .map .start-marker { color: #234b39; border-color: #d5b875; }
+
+.youth .planet-map { background: #080f28; }
+.youth .planet-map .node.available { --nc: #31c9ed; --nd: #12618f; }
+.youth .planet-map .node-label { background: rgba(8, 15, 40, .78); border: 1px solid rgba(126, 234, 255, .38); }
+.youth .planet-map .start-marker { color: #173b57; border-color: #62f4ff; }
+.youth .planet-map + .legend { background: #0b1533; color: #c9e8ff; }
+.adult .case-orbit-map { background: #080e20; }
+.adult .case-orbit-map .node.available { --nc: #d6a957; --nd: #76512f; }
+.adult .case-orbit-map .node.complete { --nc: #5ee1d0; --nd: #176f70; }
+.adult .case-orbit-map .node-label { background: rgba(13, 18, 38, .82); border: 1px solid rgba(214, 181, 109, .5); }
+.adult .case-orbit-map .start-marker { color: #30261d; border-color: #d6b56d; }
+.adult .case-orbit-map + .legend { background: #101a35; color: #e7dcc3; }
 
 </style>
 <div id="app"><div class="loading"><p>Loading xData…</p></div></div>
 <noscript>xData needs JavaScript to run.</noscript>
 <script>window.XDATA_STANDALONE = true; window.XDATA_CONTENT = {"version":1,"app":{"name":"xData","tagline":"Learn to protect your data and stay safe with AI.","eventsEndpoint":null},"course":{"title":"Privacy and AI Safety","blurb":"Protect your data and spot AI-powered scams. 3 weeks, 6 lessons, at your own pace.","passMark":0.6},"tips":["Tip: three random words make a strong password!","Tip: a real company will never rush you to pay by text.","Tip: if a video looks too shocking to be true, check who else is reporting it.","Tip: never type a card PIN or password into a chatbot.","Tip: when unsure, stop and ask someone you trust."],"units":[{"id":"your-data","title":"Your data","colour":"#2E7D00","order":1},{"id":"scams","title":"Scams and fraud","colour":"#0B6BB5","order":2},{"id":"ai-rights","title":"AI and your rights","colour":"#7A3EA6","order":3}],"lessons":[{"id":"personal-data","unit":"your-data","title":"What is personal data?","order":1,"status":"draft","reviewed":null,"sources":["ICO: What is personal data?","ICO: Children's code"],"steps":[{"type":"article","title":"Data about you","text":"Personal data is any information that can point to you. Tap each part to see why.","widget":{"kind":"hot","parts":[["Sam Patel","A name identifies you."],[" lives at "],["14 Elm Road","An address says where to find you."],[" and uses "],["sam.p@mail.example","An email address is personal data too."],[" with photo "],["IMG_2031.jpg","A photo can show your face and sometimes where it was taken."]]}},{"type":"article","title":"Some data needs extra care","text":"Health details, beliefs, and fingerprint or face scans are more sensitive. Misuse can do more harm, so companies must take extra care with them."},{"type":"article","title":"How much are you giving away?","text":"Apps and websites collect data all the time. Tick what an app might ask for and watch the meter.","widget":{"kind":"meter","title":"Oversharing meter","items":[{"text":"First name","weight":1},{"text":"Photo of your face","weight":2},{"text":"School name","weight":3},{"text":"Live location","weight":4},{"text":"Phone number","weight":3},{"text":"Home address","weight":4}],"levels":[{"upTo":34,"label":"Low","note":"Small details are usually fine, but think before sharing more."},{"upTo":67,"label":"Medium","note":"Put together, these details make you easier to find and target."},{"upTo":100,"label":"High","note":"That is a lot. Only share if you trust the service and really need to."}]}},{"type":"article","title":"Why it matters","text":"Data can be sold, leaked or used by scammers. Follow the trail.","widget":{"kind":"flow","steps":[{"title":"You sign up","note":"You give a name, email or more."},{"title":"Company stores it","note":"It sits in a database you cannot see."},{"title":"It leaks or is shared","note":"A breach or a sale puts it in other hands."},{"title":"Scammers use it","note":"They write messages that seem to know you."}]}},{"type":"article","title":"You have rights","text":"Under UK data law you can ask a company what it holds about you, ask it to fix mistakes, and in many cases ask it to delete your data."},{"type":"discussion","prompt":"Which piece of personal data would you find hardest to get back once it was public, and why?"},{"type":"test","questions":["pd-q1","pd-q2","pd-q3","pd-q4"]}]},{"id":"passwords","unit":"your-data","title":"Strong passwords","order":2,"status":"draft","reviewed":null,"sources":["NCSC: Three random words","NCSC: Password managers"],"steps":[{"type":"article","title":"Why passwords matter","text":"A password is the front door to your accounts. A weak one lets anyone walk in."},{"type":"article","title":"Three random words","text":"Long beats clever. Three random words joined together are strong and easy to remember. Try the tester. Never type a password you really use.","widget":{"kind":"password"}},{"type":"article","title":"What to avoid","text":"Guessing tools try these first. Tap to see why.","widget":{"kind":"hot","parts":[["password123","Very common. Attackers try these first."],[" "],["Sam2012","Names and years are easy to guess."],[" "],["qwerty","Keyboard patterns are on every guess list."]]}},{"type":"article","title":"One password per account","text":"If one site leaks your password, attackers try it everywhere else.","widget":{"kind":"flow","steps":[{"title":"Same password reused","note":"One password opens many doors."},{"title":"One site is hacked","note":"Your password is now in a leaked list."},{"title":"Attacker tries it elsewhere","note":"Email, shops and games get tested automatically."},{"title":"Many accounts taken","note":"A single leak becomes many."}]}},{"type":"article","title":"Add extra locks","text":"Turn on two-step verification, so a code or approval is needed after your password. A password manager can create and remember a different password for every account."},{"type":"discussion","prompt":"Which account do you use most that would cause the most trouble if someone else got in? What will you change?"},{"type":"test","questions":["pw-q1","pw-q2","pw-q3","pw-q4"]}]},{"id":"phishing","unit":"scams","title":"Spot the phish","order":3,"status":"draft","reviewed":null,"sources":["NCSC: Suspicious email actions","NCSC: Phishing guidance"],"steps":[{"type":"article","title":"Anatomy of a scam text","text":"Tap each highlighted part to see why it is suspicious.","widget":{"kind":"hot","parts":[["Royal Mail:","Sender names can be faked. Anyone can type a company name."],[" Your parcel is on hold. "],["Pay a £1.99 fee","A surprise payment request."],[" at "],["parcel-redeliver.xyz","A strange web address that is not the company's real site."],[" "],["within 1 hour","Pressure to act fast."]]}},{"type":"article","title":"Common red flags","text":"Watch for: rushing you, asking for money or codes, odd links, messages you did not expect, and threats if you do not act."},{"type":"article","title":"Check before you click","text":"Slow down. You can always check another way.","widget":{"kind":"flow","steps":[{"title":"Stop","note":"Do not tap the link or call the number in the message."},{"title":"Check another way","note":"Open the official app, or type the website address yourself."},{"title":"Report","note":"Forward scam texts to 7726 and scam emails to report@phishing.gov.uk."},{"title":"Delete","note":"Delete the message once you have reported it."}]}},{"type":"article","title":"Where to report","text":"Forward scam texts for free to 7726. Forward scam emails to report@phishing.gov.uk. If you lost money, tell your bank and report the fraud to the police."},{"type":"article","title":"If you already clicked","text":"Do not panic or feel silly. Scams fool many people. If you entered card details, call your bank using the number on your card. Change any password you typed, and tell someone you trust."},{"type":"discussion","prompt":"Describe a scam message you have seen, or one you think you could fall for. What gave it away?"},{"type":"test","questions":["ph-q1","ph-q2","ph-q3","ph-q4"]}]},{"id":"identity-theft","unit":"scams","title":"Identity theft","order":4,"status":"draft","reviewed":null,"sources":["ICO: Your data matters","Action Fraud and bank guidance (to confirm in legal review)"],"steps":[{"type":"article","title":"What is identity theft?","text":"Identity theft is when someone uses your details to open accounts, borrow money or pretend to be you."},{"type":"article","title":"How thieves get details","text":"They collect small clues from posts, leaks and scam messages. Tap to see which clues help them.","widget":{"kind":"hot","parts":[["Look at my new bank card!","Never post card photos. Numbers and the security code can be used to pay."],[" "],["Born 3 May","A birthday is often used to check identity."],[" "],["Lives in Leeds","A name and town help someone find you."]]}},{"type":"article","title":"Warning signs","text":"Payments you do not recognise, post for someone you do not know, a refused application you did not expect, or accounts you never opened."},{"type":"article","title":"Protect yourself","text":"Share less online, use strong different passwords, shred papers with your details, and check your bank statements and credit report regularly."},{"type":"article","title":"If it happens to you","text":"Contact your bank straight away. Change your passwords and report the fraud. Keep notes of what happened and when."},{"type":"discussion","prompt":"Which step do you think best protects against identity theft? Say what you will do differently."},{"type":"test","questions":["id-q1","id-q2","id-q3","id-q4"]}]},{"id":"deepfakes","unit":"ai-rights","title":"Deepfakes","order":5,"status":"draft","reviewed":null,"sources":["NCSC: Spotting scams","Ofcom: Deepfakes research"],"steps":[{"type":"article","title":"What is a deepfake?","text":"A deepfake is a video, image or voice made or changed by AI to look real. They can be fun, but they can also trick people."},{"type":"article","title":"Voice clone scams","text":"Scammers can copy a voice from a short clip. A call from a 'relative' asking for money in a hurry may be fake. Agree a family safe word, and call back on a number you already know."},{"type":"article","title":"Clues to look for","text":"No clue is perfect, and fakes keep improving. Tap each clue.","widget":{"kind":"hot","parts":[["Lips that do not match the words","Lip-sync glitches can be a clue."],[" "],["Blurry edges around the face","Hair and face edges can look smudged."],[" "],["Odd hands, teeth or shadows","AI often struggles with small details."],[" "],["Too shocking to be true","Content made to shock spreads fast. Pause before sharing."]]}},{"type":"article","title":"Check before you share","text":"Take a moment before you pass anything on.","widget":{"kind":"flow","steps":[{"title":"Pause","note":"Strong feelings are a signal to slow down."},{"title":"Who posted it?","note":"Is it a known account or a brand new one?"},{"title":"Who else reports it?","note":"Look for trusted news sites."},{"title":"Share only if sure","note":"If you are not sure, do not share."}]}},{"type":"article","title":"If you are targeted","text":"Tell someone you trust, keep evidence, and report it to the platform. Sharing fake intimate images of someone can be a crime in the UK. Under 18? Childline (0800 1111, free) can help."},{"type":"discussion","prompt":"Have you seen a video or voice clip that turned out to be fake? How did you find out?"},{"type":"test","questions":["df-q1","df-q2","df-q3","df-q4"]}]},{"id":"ai-and-you","unit":"ai-rights","title":"Chatbots and your data","order":6,"status":"draft","reviewed":null,"sources":["ICO: Guidance on AI and data protection","ICO: Rights related to automated decision making"],"steps":[{"type":"article","title":"What chatbots do with your words","text":"What you type may be stored, reviewed or used to improve the service. Check the privacy settings and read what the service says."},{"type":"article","title":"What not to share","text":"Tap the parts of this message that you should not type into a chatbot.","widget":{"kind":"hot","parts":[["Hi, I am Priya Shah","A full name is rarely needed to get help."],[" and my "],["school is Leeds High","Name plus school makes you easy to find."],[". My "],["card PIN is 1234","Never share PINs or passwords with a chatbot or anyone else."],[". Can you help me revise?"]]}},{"type":"article","title":"AI can be wrong","text":"Chatbots can sound sure and still be wrong. Check anything important.","widget":{"kind":"flow","steps":[{"title":"Ask","note":"Keep the question free of private details."},{"title":"Read","note":"Treat the answer as a draft, not a fact."},{"title":"Check","note":"Compare with a trusted source."},{"title":"Decide","note":"You make the final call."}]}},{"type":"article","title":"Your rights","text":"If a decision that really affects you is made only by a computer, you can often ask for a person to look at it again. The ICO website explains your rights."},{"type":"article","title":"Using AI safely","text":"Use privacy settings, keep secrets out, check the facts, and tell someone you trust if something online feels wrong."},{"type":"discussion","prompt":"What is one rule you will follow the next time you use an AI chatbot?"},{"type":"test","questions":["ai-q1","ai-q2","ai-q3","ai-q4"]}]}],"questions":[{"id":"pd-q1","type":"mcq","prompt":"Which of these is personal data?","options":["Your home address","The weather in London","Today's date","The word banana"],"answer":0,"explanation":"An address can lead someone to you, so it is personal data."},{"id":"pd-q2","type":"tf","prompt":"A photo of your face can be personal data.","answer":true,"explanation":"A photo can identify you, and sometimes shows where you were."},{"id":"pd-q3","type":"saferisky","prompt":"Safe or risky?","text":"Posting your school name and daily bus route on a public profile.","answer":"risky","explanation":"Together they show strangers where you will be and when."},{"id":"pd-q4","type":"redflags","prompt":"Tap the details you should not post publicly.","text":"Hi! I am Alex, I live at [[22 Park Lane]], my number is [[07700 900123]] and I love football.","explanation":"Your address and phone number should stay private."},{"id":"pw-q1","type":"mcq","prompt":"Which password is strongest?","options":["P@ssw0rd!","Sam2012","coffee-tiger-lamp-river","123456789"],"answer":2,"explanation":"Several random words make a long password that is hard to guess."},{"id":"pw-q2","type":"tf","prompt":"Using the same password everywhere is fine if it is long.","answer":false,"explanation":"If one site leaks it, attackers can open all your accounts."},{"id":"pw-q3","type":"saferisky","prompt":"Safe or risky?","text":"Sharing your password with a friend so they can play on your account.","answer":"risky","explanation":"Once shared, you lose control of it. Friends can share it on."},{"id":"pw-q4","type":"mcq","prompt":"What does two-step verification add?","options":["A second check, such as a code, after your password","A longer password","A faster login","Nothing important"],"answer":0,"explanation":"A second check stops someone who has only your password."},{"id":"ph-q1","type":"redflags","prompt":"Tap the red flags in this text message.","text":"URGENT: your parcel is on hold. Pay [[a £1.99 fee]] at [[parcel-redeliver.xyz]] [[within 1 hour]] or it will be returned.","explanation":"Pressure, a payment request and a strange link are classic scam signs."},{"id":"ph-q2","type":"mcq","prompt":"A text says your bank account is locked and tells you to tap a link. What is the best action?","options":["Tap the link quickly","Open your bank's official app or call the number on your card","Reply with your details","Forward it to friends"],"answer":1,"explanation":"Always contact your bank through a route you already trust."},{"id":"ph-q3","type":"tf","prompt":"Scammers can fake the sender name shown on a message.","answer":true,"explanation":"Anyone can type a company name as the sender."},{"id":"ph-q4","type":"saferisky","prompt":"Safe or risky?","text":"Typing a website address yourself instead of tapping a link in a message.","answer":"safe","explanation":"Typing it yourself avoids fake links."},{"id":"id-q1","type":"mcq","prompt":"Which details are most useful to an identity thief?","options":["Your date of birth and address","Your favourite film","Your shoe size","Your favourite colour"],"answer":0,"explanation":"Banks and companies often use these to check who you are."},{"id":"id-q2","type":"tf","prompt":"You only need to worry about identity theft if you are rich.","answer":false,"explanation":"Thieves use anyone's details to take out credit or open accounts."},{"id":"id-q3","type":"saferisky","prompt":"Safe or risky?","text":"Posting a photo of your new bank card.","answer":"risky","explanation":"The card number and security code can be used to pay."},{"id":"id-q4","type":"mcq","prompt":"You see a payment you do not recognise. What do you do first?","options":["Ignore it","Contact your bank straight away","Post about it","Wait a month"],"answer":1,"explanation":"The sooner your bank knows, the sooner it can help."},{"id":"df-q1","type":"mcq","prompt":"A shocking video of a famous person appears. What is the first check?","options":["Is it high definition?","Does it have many likes?","Do trusted news sites report it?"],"answer":2,"explanation":"Quality and likes can be faked. Trusted reports are a better check."},{"id":"df-q2","type":"tf","prompt":"If a video looks very realistic, it must be real.","answer":false,"explanation":"Modern deepfakes can look very real."},{"id":"df-q3","type":"saferisky","prompt":"Safe or risky?","text":"Sending money after a call that sounds like your relative, without checking another way.","answer":"risky","explanation":"Voices can be cloned. Call back on a number you already know."},{"id":"df-q4","type":"mcq","prompt":"What helps protect against voice clone scams?","options":["A family safe word and calling back on a known number","Answering quickly","Sending a small amount first","Hanging up and never answering"],"answer":0,"explanation":"A safe word and a call-back check out a caller."},{"id":"ai-q1","type":"mcq","prompt":"Which should you never type into a chatbot?","options":["Your card PIN","A question about homework","A recipe request","A joke request"],"answer":0,"explanation":"PINs and passwords should stay private."},{"id":"ai-q2","type":"tf","prompt":"AI chatbots are always correct.","answer":false,"explanation":"They can sound sure and still be wrong. Check important facts."},{"id":"ai-q3","type":"saferisky","prompt":"Safe or risky?","text":"Asking a chatbot for study tips without using your real name.","answer":"safe","explanation":"No private details are shared."},{"id":"ai-q4","type":"redflags","prompt":"Tap the details you should not give a chatbot.","text":"Hi, my name is [[Priya Shah]], I go to [[Leeds High School]] and my password is [[blue-moon-77]]. Can you help me revise?","explanation":"A full name, school and password are private."}]};</script>
+<script src="content/youth-expansion.js"></script>
+<script src="content/adult-cases.js"></script>
+<script src="content/adult-pathways.js"></script>
 <script>
 /* xData logic: pure rules, no DOM. Works in browsers (window.XLogic) and Node (require). */
 (function (root, factory) {
@@ -415,7 +540,7 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
 
   /* ---------- content helpers ---------- */
   function orderLessons(content) {
-    const uo = {}; content.units.forEach(u => { uo[u.id] = u.order; });
+    const uo = {}; (content.units || []).concat(content.adultUnits || []).forEach(u => { uo[u.id] = u.order; });
     return content.lessons.slice().sort((a, b) => (uo[a.unit] - uo[b.unit]) || (a.order - b.order));
   }
   function questionIds(lesson) {
@@ -453,16 +578,18 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     return {
       v: 1, device_id: deviceId, created_at: today, route: null, age_band: null,
       xp: 0, streak: 0, best_streak: 0, last_active_date: null, xp_log: {},
-      youth: { progress: {}, badges: {} }, adult: { progress: {}, comments: [] },
+      youth: { progress: {}, badges: {} }, adult: { progress: {}, comments: [], oaths: {} },
       tip: 0, events: []
     };
   }
   function migrate(s, deviceId, today) {
     if (!s || s.v !== 1) return newState(deviceId, today);
     const base = newState(s.device_id || deviceId, s.created_at || today);
-    const out = Object.assign(base, s);
-    out.youth = Object.assign(base.youth, s.youth || {});
-    out.adult = Object.assign(base.adult, s.adult || {});
+    const out = Object.assign({}, base, s);
+    out.youth = Object.assign({}, base.youth, s.youth || {});
+    out.adult = Object.assign({}, base.adult, s.adult || {});
+    out.adult.oaths = Object.assign({}, base.adult.oaths,
+      out.adult.oaths && typeof out.adult.oaths === 'object' && !Array.isArray(out.adult.oaths) ? out.adult.oaths : {});
     return out;
   }
 
@@ -474,7 +601,7 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     { id: 'password-pro', title: 'Password pro', rule: 'Strong passwords finished', icon: 'key' },
     { id: 'phish-spotter', title: 'Phish spotter', rule: 'Spot the phish finished', icon: 'hook' },
     { id: 'deepfake-detective', title: 'Deepfake detective', rule: 'Deepfakes finished', icon: 'mask' },
-    { id: 'data-defender', title: 'Data defender', rule: 'All 6 lessons finished', icon: 'shield' }
+    { id: 'data-defender', title: 'Data defender', rule: 'All under-18 lessons finished', icon: 'shield' }
   ];
   function badgeEarned(id, state, lessons) {
     const p = state.youth.progress;
@@ -592,7 +719,9 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     return { done, total, pct: total ? Math.round(done / total * 100) : 0 };
   }
   function weekProgress(content, lessons, state) {
-    return content.units.slice().sort((a, b) => a.order - b.order).map((u, i) => {
+    const units = (content.units || []).concat(content.adultUnits || [])
+      .filter(u => lessons.some(l => l.unit === u.id));
+    return units.slice().sort((a, b) => a.order - b.order).map((u, i) => {
       const ls = lessons.filter(l => l.unit === u.id);
       const cp = courseProgress(ls, state);
       return { unit: u.id, title: u.title, week: i + 1, pct: cp.pct };
@@ -663,46 +792,163 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
 
 </script>
 <script>
-/* Inline SVG mascots: Pixel the fox (under 18) and xBot the robot (18+). No image files. */
+/* Inline SVG mascots: the robot fox is used for both Pixel (under 18) and xBot (18+), plus the illustrated map art. No image files. */
 (function (root) {
   'use strict';
   const INK = '#1B2437';
 
-  function pixel(mood, cls) {
-    const mouth = mood === 'sad' ? 'M53 70 Q60 64 67 70' : 'M53 65 Q60 72 67 65';
-    return '<svg class="mascot pixel ' + (cls || '') + '" viewBox="0 0 120 130" role="img" aria-label="Pixel the fox">' +
-      '<ellipse cx="60" cy="124" rx="30" ry="5" fill="' + INK + '"/>' +
-      '<g class="tail"><path d="M86 100 C112 98 120 70 104 60 C102 76 96 86 84 90 Z" fill="#FF8C00" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
-      '<path d="M104 60 C108 64 110 68 110 72 C106 70 103 66 104 60 Z" fill="#fff"/></g>' +
-      '<path d="M38 92 Q38 114 60 116 Q82 114 82 92 Q82 76 60 76 Q38 76 38 92Z" fill="#FF8C00" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
-      '<ellipse cx="60" cy="100" rx="11" ry="9" fill="#fff"/>' +
-      '<path d="M26 42 L21 9 L52 28 Z" fill="#FF8C00" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
-      '<path d="M94 42 L99 9 L68 28 Z" fill="#FF8C00" stroke="' + INK + '" stroke-width="4" stroke-linejoin="round"/>' +
-      '<path d="M28 35 L26 19 L42 29 Z" fill="#FFB88C"/><path d="M92 35 L94 19 L78 29 Z" fill="#FFB88C"/>' +
-      '<ellipse cx="60" cy="52" rx="36" ry="30" fill="#FF8C00" stroke="' + INK + '" stroke-width="4"/>' +
-      '<path d="M25 56 Q60 80 95 56 Q82 72 60 74 Q38 72 25 56Z" fill="#fff"/>' +
-      '<g class="eyes"><ellipse class="eye" cx="46" cy="48" rx="4.5" ry="7" fill="' + INK + '"/><ellipse class="eye" cx="74" cy="48" rx="4.5" ry="7" fill="' + INK + '"/></g>' +
-      '<ellipse cx="60" cy="60" rx="5" ry="3.5" fill="' + INK + '"/>' +
-      '<path d="' + mouth + '" fill="none" stroke="' + INK + '" stroke-width="3" stroke-linecap="round"/>' +
-      '<circle cx="50" cy="31" r="4.5" fill="#FFC800" stroke="' + INK + '" stroke-width="2"/>' +
-      '<circle cx="60" cy="27" r="4.5" fill="#FF4B4B" stroke="' + INK + '" stroke-width="2"/>' +
-      '<circle cx="70" cy="31" r="4.5" fill="#58CC02" stroke="' + INK + '" stroke-width="2"/>' +
-      '</svg>';
+  /* Robot fox, drawn once and used for both mascots (Pixel, under 18; xBot, 18+). */
+  let uid = 0;
+  function fox(mood, cls, label) {
+    const u = ++uid, sad = mood === 'sad';
+    const eyeShape = sad ? 'y="190" height="52"' : mood === 'thinking' ? 'y="184" height="58"' : mood === 'surprised' ? 'y="160" height="84"' : mood === 'proud' ? 'y="178" height="62"' : 'y="173" height="70"';
+    const mouth = mood === 'surprised'
+      ? '<ellipse cx="231" cy="266" rx="13" ry="17" fill="none" stroke="#39eaff" stroke-width="9"/>'
+      : '<path d="' + (sad ? 'M212 276 Q231 256 250 275' : mood === 'thinking' ? 'M212 267 Q231 263 250 267' : mood === 'proud' ? 'M212 265 Q231 282 250 265' : 'M212 259 Q231 278 250 258') + '" fill="none" stroke="#39eaff" stroke-width="10" stroke-linecap="round"/>';
+    const brows = mood === 'thinking'
+      ? '<path d="M146 160 l40 -6 M276 154 l40 7" fill="none" stroke="#57220e" stroke-width="8" stroke-linecap="round"/>'
+      : mood === 'surprised' ? '<path d="M146 151 l39 -3 M276 148 l39 3" fill="none" stroke="#57220e" stroke-width="8" stroke-linecap="round"/>' : '';
+    return `<svg class="mascot pixel ${cls || ''}" viewBox="0 0 440 520" role="img" aria-label="${label}">` +
+      `<defs><linearGradient id="fur${u}" x2="0" y2="1"><stop stop-color="#ffc02a"/><stop offset="1" stop-color="#ff7900"/></linearGradient>` +
+      `<linearGradient id="scr${u}" x2="0" y2="1"><stop stop-color="#11153f"/><stop offset="1" stop-color="#24265f"/></linearGradient></defs>` +
+      `<g class="tail"><path d="M286 355 Q340 280 355 204 Q364 157 405 151 Q420 150 410 184 Q398 225 416 268 Q433 317 390 373 Q350 425 288 412Z" fill="#ff7900" stroke="#57220e" stroke-width="10" stroke-linejoin="round"/><path d="M350 207 Q372 172 406 159 Q394 193 407 228 Q381 229 350 220Z" fill="#fff0c9" stroke="#57220e" stroke-width="8"/><path d="M345 236 Q379 247 411 238" fill="none" stroke="#36eaff" stroke-width="10"/><path d="M313 342 Q362 358 395 332" fill="none" stroke="#35eaff" stroke-width="10"/></g><path d="M70 168 L83 38 Q87 8 113 30 L175 111Z" fill="url(#fur${u})" stroke="#57220e" stroke-width="10" stroke-linejoin="round"/><path d="M102 100 L108 54 L143 101Z" fill="#ff8ad7" stroke="#b82e63" stroke-width="7"/><path d="M237 111 L299 28 Q320 7 337 37 L361 169Z" fill="url(#fur${u})" stroke="#57220e" stroke-width="10" stroke-linejoin="round"/><path d="M278 100 L317 53 L328 111Z" fill="#ff8ad7" stroke="#b82e63" stroke-width="7"/><path d="M63 139 Q62 112 91 112 L345 112 Q375 112 379 143 L393 285 Q397 321 365 329 L91 342 Q58 342 55 310Z" fill="url(#fur${u})" stroke="#57220e" stroke-width="11"/><path d="M116 151 Q116 135 137 135 L333 135 Q352 135 354 155 L365 276 Q367 296 345 298 L115 308 Q94 308 94 287Z" fill="url(#scr${u})" stroke="#57220e" stroke-width="9"/><path d="M53 179 L35 179 Q22 179 22 194 L22 259 Q22 276 39 276 L61 269Z" fill="#277fc7" stroke="#57220e" stroke-width="9"/><path d="M34 194 L49 192 L50 257 L35 260Z" fill="#43eaff" stroke="#15235c" stroke-width="5"/><rect class="eye" ${eyeShape} x="153" width="31" rx="13" fill="#36edff" stroke="#0879b6" stroke-width="7"/><rect class="eye" ${eyeShape} x="284" width="31" rx="13" fill="#36edff" stroke="#0879b6" stroke-width="7"/>${brows}${mouth}<path d="M126 273 h22" stroke="#ff5f9a" stroke-width="10" stroke-linecap="round"/><path d="M326 273 h22" stroke="#ff5f9a" stroke-width="10" stroke-linecap="round"/><path d="M163 337 L284 332 L298 381 L151 388Z" fill="#ff8a00" stroke="#57220e" stroke-width="10"/><path d="M123 372 Q216 342 309 378 L338 469 Q342 491 316 495 L102 495 Q78 493 85 468Z" fill="url(#fur${u})" stroke="#57220e" stroke-width="11"/><circle cx="166" cy="411" r="32" fill="#34eaff" stroke="#0879b6" stroke-width="9"/><circle cx="166" cy="411" r="13" fill="#eaffff"/><path d="M284 392 Q316 394 318 428 L318 466" fill="none" stroke="#0879b6" stroke-width="10"/><ellipse cx="302" cy="431" rx="17" ry="29" fill="#39eaff" stroke="#0879b6" stroke-width="7"/><path d="M112 402 Q70 406 61 449 L57 481 Q58 500 82 498 L117 486Z" fill="#ff9700" stroke="#57220e" stroke-width="10"/><path d="M302 402 Q347 400 357 444 L360 479 Q358 499 334 498 L299 485Z" fill="#ff9700" stroke="#57220e" stroke-width="10"/><path d="M128 463 L187 464 L190 505 Q190 518 174 518 L127 518 Q111 515 115 498Z" fill="#ff9a00" stroke="#57220e" stroke-width="10"/><path d="M217 464 L278 461 L291 499 Q295 517 276 518 L225 518 Q208 516 210 499Z" fill="#ff9a00" stroke="#57220e" stroke-width="10"/><path d="M120 490 h57 M217 490 h63" stroke="#35eaff" stroke-width="9"/><path d="M135 507 v10 M163 507 v10 M235 507 v10 M266 507 v10" stroke="#25316d" stroke-width="9"/></svg>`;
   }
+  function pixel(mood, cls) { return fox(mood, cls, 'Pixel the robot fox'); }
+  function bot(cls, mood) { return fox(mood || 'happy', cls, 'xBot the robot fox'); }
 
-  function bot(cls) {
-    return '<svg class="mascot xbot ' + (cls || '') + '" viewBox="0 0 120 130" role="img" aria-label="xBot the robot">' +
-      '<ellipse cx="60" cy="124" rx="28" ry="5" fill="#263234"/>' +
-      '<ellipse cx="25" cy="100" rx="6" ry="11" fill="#D9DBD7" transform="rotate(14 25 100)"/>' +
-      '<ellipse cx="95" cy="100" rx="6" ry="11" fill="#D9DBD7" transform="rotate(-14 95 100)"/>' +
-      '<path d="M38 120 Q35 96 46 90 L74 90 Q85 96 82 120Z" fill="#BBBEB6"/>' +
-      '<rect x="50" y="101" width="20" height="6" rx="3" fill="#2B8AD6"/>' +
-      '<path d="M44 36 Q44 16 60 16 Q76 16 76 36Z" fill="#DCDDD9"/>' +
-      '<circle cx="50" cy="28" r="3.2" fill="#4CAF50"/><circle cx="60" cy="25" r="3.2" fill="#F5C518"/><circle cx="70" cy="28" r="3.2" fill="#EF4444"/>' +
-      '<rect x="20" y="32" width="80" height="54" rx="26" fill="#E6EAE8"/>' +
-      '<rect x="29" y="42" width="62" height="34" rx="17" fill="#9FB3B5"/>' +
-      '<g class="eyes"><ellipse class="eye" cx="47" cy="59" rx="4" ry="8" fill="#20292B"/><ellipse class="eye" cx="73" cy="59" rx="4" ry="8" fill="#20292B"/></g>' +
-      '</svg>';
+  /* Illustrated unit maps: scenery, goal markers, route. Drawn in the same style as the Study Den maps. */
+  const THEMES = {
+    'your-data': { key: 'planet-data', tag: 'Orbit the Data Gardens', planet: 'Verdant Reach' },
+    'scams': { key: 'planet-signal', tag: 'Follow the signal trail', planet: 'Beacon Blue' },
+    'ai-rights': { key: 'planet-prism', tag: 'Explore the Prism Worlds', planet: 'Prism Prime' },
+    'chat-safety': { key: 'planet-chat', tag: 'Dock at the kindness station', planet: 'Luma Station' },
+    'signal-check': { key: 'planet-signal', tag: 'Scan signals before sharing', planet: 'Prism Orbit' },
+    'device-privacy': { key: 'planet-harbour', tag: 'Land safely at the privacy moon', planet: 'Harbour Moon' },
+    court: { key: 'adult-space', tag: 'Investigate the orbital court', planet: 'The Grand Court' }
+  };
+  const THEME_ORDER = ['data', 'scam', 'ai'];
+  let sid = 0;
+  function scene(key, H, variant) {
+    const u = 'sk' + (++sid);
+    const palette = Math.abs(Number(variant) || 0) % 3;
+    const planetColours = [
+      ['#b5c8ff', '#7164bc', '#252c66', '#62f4ff'],
+      ['#ffe2a8', '#d77e80', '#4c2a69', '#ffbc73'],
+      ['#9bfff0', '#237d92', '#102b56', '#a78bfa']
+    ][palette];
+    const bg = key.indexOf('planet-') === 0
+      ? ['#26346d', '#070b1b']
+      : key === 'adult-space'
+        ? ['#29366b', '#080d1b']
+        : { data: ['#0d3b3a', '#2b8a4e'], scam: ['#0a2447', '#1478b0'], ai: ['#1c0b3f', '#6a31b0'], court: ['#291a22', '#76513f'], platform: ['#76d4f4', '#d8f4ff'] }[key];
+    let s = '<defs><linearGradient id="' + u + '" x2="0" y2="1"><stop stop-color="' + bg[0] + '"/><stop offset="1" stop-color="' + bg[1] + '"/></linearGradient></defs>' +
+      '<rect width="480" height="' + H + '" fill="url(#' + u + ')"/>' + '<g class="scn3d">';
+    if (key.indexOf('planet-') === 0) {
+      s += '<g fill="#fff" opacity=".8"><circle cx="34" cy="48" r="2"/><circle cx="92" cy="128" r="1.5"/><circle cx="178" cy="52" r="2"/><circle cx="342" cy="82" r="1.5"/><circle cx="445" cy="154" r="2"/><circle cx="62" cy="' + (H * .72) + '" r="1.5"/><circle cx="392" cy="' + (H * .84) + '" r="2"/></g>' +
+        '<ellipse cx="240" cy="' + (H * .51) + '" rx="178" ry="78" fill="none" stroke="' + planetColours[3] + '" stroke-width="2" stroke-dasharray="7 8" opacity=".5" transform="rotate(-17 240 ' + (H * .51) + ')"/>' +
+        '<ellipse cx="240" cy="' + (H * .5) + '" rx="140" ry="54" fill="none" stroke="#d8eaff" stroke-width="9" opacity=".38" transform="rotate(-17 240 ' + (H * .5) + ')"/>' +
+        '<defs><radialGradient id="' + u + 'p" cx="35%" cy="30%"><stop stop-color="' + planetColours[0] + '"/><stop offset=".42" stop-color="' + planetColours[1] + '"/><stop offset="1" stop-color="' + planetColours[2] + '"/></radialGradient></defs>' +
+        '<circle cx="240" cy="' + (H * .5) + '" r="90" fill="url(#' + u + 'p)" stroke="' + planetColours[3] + '" stroke-width="3" opacity=".92"/>' +
+        '<path d="M157 ' + (H * .48) + ' q42 -22 91 0 t74 0 M167 ' + (H * .58) + ' q40 -17 84 0 t65 0" fill="none" stroke="#fff" stroke-width="8" opacity=".14"/>' +
+        '<circle cx="70" cy="' + (H * .25) + '" r="22" fill="' + planetColours[3] + '" opacity=".84"/><circle cx="420" cy="' + (H * .76) + '" r="29" fill="' + planetColours[1] + '" opacity=".8"/>' +
+        '<path d="M0 ' + (H * .9) + ' Q120 ' + (H * .84) + ' 240 ' + (H * .9) + ' T480 ' + (H * .86) + ' V' + H + ' H0Z" fill="#141d43" opacity=".55"/>';
+    } else if (key === 'adult-space') {
+      s += '<g fill="#fff" opacity=".85"><circle cx="28" cy="52" r="2"/><circle cx="112" cy="112" r="1.5"/><circle cx="205" cy="34" r="2"/><circle cx="370" cy="70" r="1.5"/><circle cx="455" cy="146" r="2"/><circle cx="64" cy="' + (H * .76) + '" r="1.5"/><circle cx="408" cy="' + (H * .84) + '" r="2"/></g>' +
+        '<path d="M26 ' + (H * .16) + ' H454 V' + (H * .82) + ' H26Z M90 ' + (H * .18) + ' V' + (H * .78) + ' M390 ' + (H * .18) + ' V' + (H * .78) + ' M26 ' + (H * .42) + ' H454 M26 ' + (H * .62) + ' H454" fill="none" stroke="#d6b56d" stroke-width="3" stroke-dasharray="5 7" opacity=".4"/>' +
+        '<path d="M166 ' + (H * .2) + ' H314 V' + (H * .29) + ' H166Z M189 ' + (H * .72) + ' H291 V' + (H * .78) + ' H189Z" fill="#c6a174" stroke="#f0d9a8" stroke-width="3" opacity=".65"/>' +
+        '<ellipse cx="240" cy="' + (H * .51) + '" rx="152" ry="59" fill="none" stroke="' + planetColours[3] + '" stroke-width="3" stroke-dasharray="7 8" opacity=".58" transform="rotate(-15 240 ' + (H * .51) + ')"/>' +
+        '<defs><radialGradient id="' + u + 'p" cx="35%" cy="30%"><stop stop-color="' + planetColours[0] + '"/><stop offset=".46" stop-color="' + planetColours[1] + '"/><stop offset="1" stop-color="' + planetColours[2] + '"/></radialGradient></defs>' +
+        '<circle cx="240" cy="' + (H * .51) + '" r="66" fill="url(#' + u + 'p)" stroke="#d6b56d" stroke-width="4"/>' +
+        '<circle cx="72" cy="' + (H * .29) + '" r="24" fill="' + planetColours[3] + '" stroke="#e7dcc3" stroke-width="3"/><circle cx="410" cy="' + (H * .73) + '" r="30" fill="' + planetColours[1] + '" stroke="#d6b56d" stroke-width="3"/>' +
+        '<path d="M202 ' + (H * .51) + ' H278 M240 ' + (H * .44) + ' V' + (H * .58) + '" stroke="#f8e6bd" stroke-width="5" opacity=".8"/>' +
+        '<path d="M0 ' + (H * .87) + ' H480 V' + H + ' H0Z" fill="#171c34" opacity=".75"/>';
+    } else if (key === 'platform') {
+      s += '<rect width="480" height="' + H + '" fill="url(#' + u + ')"/>' +
+        '<circle cx="406" cy="68" r="31" fill="#ffe06b" stroke="#fff4b1" stroke-width="5"/>' +
+        '<g fill="#fff" opacity=".92"><path d="M32 100 q0-22 24-22 9-25 34-13 22-4 26 18 18 1 18 17z"/><path d="M300 176 q0-18 20-18 7-20 27-10 18-3 21 15 14 1 14 13z"/><path d="M90 290 q0-16 18-16 6-17 23-8 15-3 18 13 12 1 12 11z"/></g>' +
+        '<path d="M0 ' + (H * .64) + ' Q95 ' + (H * .52) + ' 180 ' + (H * .63) + ' T360 ' + (H * .60) + ' T540 ' + (H * .66) + ' V' + H + ' H0Z" fill="#76bd63"/>' +
+        '<path d="M0 ' + (H * .78) + ' Q110 ' + (H * .69) + ' 220 ' + (H * .79) + ' T480 ' + (H * .75) + ' V' + H + ' H0Z" fill="#55a957"/>' +
+        '<g stroke="#70452b" stroke-width="5" stroke-linejoin="round"><path d="M28 ' + (H * .42) + ' h94 l-11 20 H39z" fill="#8a6140"/><path d="M350 ' + (H * .48) + ' h98 l-11 20 h-76z" fill="#8a6140"/><path d="M156 ' + (H * .87) + ' h116 l-11 22 h-94z" fill="#8a6140"/></g>' +
+        '<g fill="#54b859" stroke="#287948" stroke-width="4"><path d="M42 ' + (H * .42) + ' q34-30 68 0z"/><path d="M366 ' + (H * .48) + ' q32-28 68 0z"/><path d="M178 ' + (H * .87) + ' q36-29 72 0z"/></g>' +
+        '<g fill="#ffdf68" stroke="#ad7625" stroke-width="3"><rect x="205" y="' + (H * .28) + '" width="30" height="30" rx="5"/><path d="M220 ' + (H * .285) + ' v28 M206 ' + (H * .295) + ' h28"/></g>' +
+        '<g fill="#fff6c4" opacity=".95"><path d="M72 ' + (H * .56) + ' l6 13 14 1-10 9 3 14-13-7-12 7 3-14-10-9 14-1z"/><path d="M400 ' + (H * .35) + ' l5 11 12 1-9 8 3 12-11-6-10 6 2-12-9-8 12-1z"/></g>';
+    } else if (key === 'data') {
+      s += '<circle cx="410" cy="62" r="30" fill="#ffe9a8" opacity=".9"/>' +
+        '<path d="M0 ' + (H - 150) + ' Q120 ' + (H - 215) + ' 240 ' + (H - 150) + ' T480 ' + (H - 170) + ' V' + H + ' H0Z" fill="#1f7a45"/>' +
+        '<path d="M0 ' + (H - 70) + ' Q140 ' + (H - 125) + ' 290 ' + (H - 70) + ' T480 ' + (H - 80) + ' V' + H + ' H0Z" fill="#2f9a52"/>' +
+        '<g opacity=".22" fill="none" stroke="#dff7e6" stroke-width="12" stroke-linecap="round"><rect x="372" y="' + (H * .42) + '" width="76" height="62" rx="10" fill="#dff7e6" stroke="none"/><path d="M386 ' + (H * .42) + ' v-22 a24 24 0 0 1 48 0 v22"/></g>' +
+        '<g fill="#14532d" stroke="#0b3320" stroke-width="4" stroke-linejoin="round"><path d="M28 ' + (H - 90) + ' l26 -62 26 62z M44 ' + (H - 130) + ' l20 -48 20 48z"/><path d="M420 ' + (H - 40) + ' l28 -66 28 66z"/></g>' +
+        '<g fill="#6fe0a0" stroke="#d9ffe8" stroke-width="3" opacity=".7"><rect x="40" y="90" width="26" height="26" rx="5" transform="rotate(14 53 103)"/><rect x="230" y="40" width="20" height="20" rx="4" transform="rotate(-12 240 50)"/><rect x="90" y="' + (H * .5) + '" width="18" height="18" rx="4" transform="rotate(20 99 ' + (H * .5 + 9) + ')"/></g>';
+    } else if (key === 'scam') {
+      s += '<g fill="none" stroke="#bfe6ff" stroke-width="4" opacity=".3" stroke-linecap="round">';
+      for (let y = 120; y < H; y += 70) s += '<path d="M0 ' + y + ' q30 -16 60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0 t60 0"/>';
+      s += '</g>' +
+        '<g fill="none" stroke="#d7eeff" stroke-width="5" stroke-linecap="round"><path d="M64 0 V78 q0 26 -20 20"/><path d="M36 92 l8 8 -12 4"/></g>' +
+        '<g transform="translate(405 ' + (H * .36) + ')"><ellipse rx="30" ry="16" fill="#ffd36b" stroke="#7a4b08" stroke-width="4"/><path d="M28 0 l22 -16 v32z" fill="#ffd36b" stroke="#7a4b08" stroke-width="4" stroke-linejoin="round"/><circle cx="-14" cy="-3" r="3.5" fill="#1b2437"/></g>' +
+        '<g transform="translate(70 ' + (H * .6) + ') scale(-1 1)"><ellipse rx="24" ry="13" fill="#ff9d7a" stroke="#7a2b12" stroke-width="4"/><path d="M22 0 l18 -13 v26z" fill="#ff9d7a" stroke="#7a2b12" stroke-width="4" stroke-linejoin="round"/><circle cx="-11" cy="-2" r="3" fill="#1b2437"/></g>' +
+        '<g fill="#e7f7ff" opacity=".6"><circle cx="30" cy="' + (H * .3) + '" r="5"/><circle cx="44" cy="' + (H * .3 - 18) + '" r="3"/><circle cx="440" cy="' + (H * .75) + '" r="6"/></g>' +
+        '<path d="M0 ' + (H - 60) + ' H480 V' + H + ' H0Z" fill="#8a5a33" stroke="#4a2d22" stroke-width="5"/><g stroke="#4a2d22" stroke-width="3"><path d="M60 ' + (H - 60) + ' V' + H + 'M150 ' + (H - 60) + ' V' + H + 'M240 ' + (H - 60) + ' V' + H + 'M330 ' + (H - 60) + ' V' + H + 'M420 ' + (H - 60) + ' V' + H + '"/></g>';
+    } else if (key === 'court') {
+      s += '<rect width="480" height="' + H + '" fill="#291a22"/>' +
+        '<path d="M0 0 H480 V' + (H * .58) + ' H0Z" fill="#51303a"/>' +
+        '<path d="M24 28 H456 M24 82 H456" stroke="#b48b63" stroke-width="5" opacity=".8"/>' +
+        '<g fill="#c6a174" stroke="#3b2425" stroke-width="5"><path d="M38 ' + (H * .2) + ' h34 v' + (H * .58) + ' H38z M408 ' + (H * .2) + ' h34 v' + (H * .58) + ' h-34z"/><path d="M26 ' + (H * .78) + ' H454 V' + (H * .87) + ' H26Z"/><path d="M115 ' + (H * .58) + ' H365 V' + (H * .68) + ' H115Z"/></g>' +
+        '<g fill="#76513f" stroke="#3b2425" stroke-width="5"><path d="M0 ' + (H * .88) + ' H480 V' + H + ' H0Z"/><path d="M165 ' + (H * .46) + ' H315 V' + (H * .58) + ' H165Z"/></g>' +
+        '<g stroke="#e0c58f" stroke-width="5" fill="none"><path d="M240 ' + (H * .18) + ' v' + (H * .18) + ' m-40 0 h80 M216 ' + (H * .36) + ' l-17 35 M264 ' + (H * .36) + ' l17 35"/><path d="M184 ' + (H * .42) + ' q15 30 30 0 M266 ' + (H * .42) + ' q15 30 30 0"/><path d="M205 ' + (H * .7) + ' h70 l-10 14 h-50z"/></g>' +
+        '<g fill="#f3d37a"><circle cx="80" cy="110" r="7"/><circle cx="400" cy="110" r="7"/><circle cx="240" cy="' + (H * .12) + '" r="8"/></g>';
+    } else {
+      s += '<g fill="#fff">';
+      [[40, 40, 2], [120, 70, 1.6], [210, 28, 2], [300, 64, 1.6], [380, 30, 2.4], [450, 90, 1.6], [70, 140, 1.6]].forEach(p => { s += '<circle cx="' + p[0] + '" cy="' + p[1] + '" r="' + p[2] + '"/>'; });
+      s += '</g><circle cx="52" cy="76" r="26" fill="#e9defa" opacity=".9"/><circle cx="62" cy="70" r="26" fill="#3a1a73"/>' +
+        '<g fill="none" stroke="#39eaff" stroke-width="3" opacity=".45" stroke-linecap="round"><path d="M0 ' + (H * .3) + ' H90 l24 24 H190"/><path d="M480 ' + (H * .5) + ' H400 l-24 -24 H330"/><path d="M0 ' + (H * .62) + ' H60 l20 20 H140"/></g>' +
+        '<g fill="#39eaff" opacity=".7"><circle cx="190" cy="' + (H * .3 + 24) + '" r="5"/><circle cx="330" cy="' + (H * .5 - 24) + '" r="5"/><circle cx="140" cy="' + (H * .62 + 20) + '" r="5"/></g>' +
+        '<g fill="#2a1260" stroke="#8a5cd6" stroke-width="4">';
+      [[0, 70, 62], [66, 110, 52], [122, 60, 70], [370, 100, 56], [430, 140, 52]].forEach(b => { s += '<rect x="' + b[0] + '" y="' + (H - b[1]) + '" width="' + b[2] + '" height="' + b[1] + '"/>'; });
+      s += '</g><g fill="#ffd43b" opacity=".85">';
+      [[14, 60], [32, 44], [80, 90], [96, 60], [138, 50], [154, 34], [386, 78], [404, 54], [444, 120], [460, 90]].forEach(w => { s += '<rect x="' + w[0] + '" y="' + (H - w[1]) + '" width="9" height="12" rx="2"/>'; });
+      s += '</g>';
+    }
+    return s + '</g>';
+  }
+  function goal(key, x, y, on) {
+    let g;
+    if (key === 'data') g = '<path d="M0 -44 L38 -30 V4 Q38 34 0 48 Q-38 34 -38 4 V-30Z" fill="#2E7D00" stroke="#b8f08a" stroke-width="7" stroke-linejoin="round"/><path d="M-17 2 l12 13 24 -28" fill="none" stroke="#fff" stroke-width="9" stroke-linecap="round" stroke-linejoin="round"/>';
+    else if (key === 'scam') g = '<path d="M-22 50 L-14 -30 H14 L22 50Z" fill="#f4f4f0" stroke="#304e86" stroke-width="6" stroke-linejoin="round"/><path d="M-18 14 H18 M-16 -10 H16" stroke="#d94a3a" stroke-width="9"/><rect x="-18" y="-52" width="36" height="22" rx="4" fill="#ffd43b" stroke="#304e86" stroke-width="6"/><path d="M-18 -42 H-54 M18 -42 H54" stroke="#ffd43b" stroke-width="6" stroke-linecap="round" opacity=".8"/>';
+    else if (key === 'court' || key === 'adult-space') g = '<path d="M0 -48 L40 -32 V5 Q40 34 0 49 Q-40 34 -40 5 V-32Z" fill="#76414b" stroke="#e8c98c" stroke-width="6" stroke-linejoin="round"/><path d="M-20 1 H20 M0 -22 V20 M-16 -22 H16" stroke="#f8e6bd" stroke-width="6" stroke-linecap="round"/><circle cx="0" cy="-27" r="7" fill="#ffd43b"/>';
+    else if (key.indexOf('planet-') === 0) g = '<circle cx="0" cy="0" r="36" fill="#141d43" stroke="#62f4ff" stroke-width="6"/><path d="M-27 4 Q0 -19 27 4 Q0 25 -27 4Z" fill="#ffd43b" stroke="#8d6a20" stroke-width="4"/><circle cx="0" cy="3" r="8" fill="#fff7c2"/>';
+    else g = '<rect x="-20" y="-36" width="40" height="86" rx="6" fill="#3b2a85" stroke="#8ad6ff" stroke-width="6"/><path d="M0 -76 l9 20 22 2 -17 14 5 22 -19 -12 -19 12 5 -22 -17 -14 22 -2z" fill="#ffd43b" stroke="#b66a14" stroke-width="4" stroke-linejoin="round" transform="translate(0 6) scale(.8)"/><g fill="#39eaff"><rect x="-10" y="-14" width="20" height="9" rx="2"/><rect x="-10" y="4" width="20" height="9" rx="2"/><rect x="-10" y="22" width="20" height="9" rx="2"/></g>';
+    return '<g class="goal' + (on ? ' on' : '') + '" transform="translate(' + x + ' ' + y + ')">' + g + '</g>';
+  }
+  function gate(x, y) {
+    return '<g class="gate3d">' + gate0(x, y) + '</g>';
+  }
+  function gate0(x, y) {
+    return '<g transform="translate(' + x + ' ' + y + ')"><path d="M-34 24 V-10 Q-34 -40 0 -40 T34 -10 V24Z" fill="#344b87" stroke="#6feaff" stroke-width="6"/><ellipse cx="0" cy="2" rx="18" ry="24" fill="#08b8ed"/><path d="M-40 28 h80 l-10 12 h-60z" fill="#d6c4a0"/></g>';
+  }
+  function route(n, H, doneCount) {
+    const pts = [[70, H - 60]];
+    for (let i = 0; i < n; i++) pts.push([i % 2 === 0 ? 290 : 160, 70 + 130 * (n - i)]);
+    const gx = n % 2 === 0 ? 290 : 160;
+    pts.push([gx, 70]);
+    const seg = (a, b) => 'M' + a[0] + ' ' + a[1] + ' C' + a[0] + ' ' + ((a[1] + b[1]) / 2) + ' ' + b[0] + ' ' + ((a[1] + b[1]) / 2) + ' ' + b[0] + ' ' + b[1];
+    let full = '', gold = '', stars = '';
+    for (let i = 0; i < pts.length - 1; i++) {
+      const d = seg(pts[i], pts[i + 1]);
+      full += d;
+      if (i < n ? doneCount > i : doneCount === n) gold += '<path d="' + d + '"/>';
+    }
+    for (let i = 0; i < n; i++) {
+      const a = pts[i + 1], b = pts[i + 2], sx = i % 2 === 0 ? 410 : 70, sy = (a[1] + b[1]) / 2 + 12;
+      stars += '<text class="mstar' + (doneCount > i ? ' on' : '') + '" x="' + sx + '" y="' + sy + '">★</text>';
+    }
+    return {
+      pts,
+      svg:         '<path d="' + full + '" fill="none" stroke="#315577" stroke-width="28" stroke-linecap="round" stroke-dasharray="2 2" opacity=".48" transform="translate(0 8)"/>' +
+        '<path d="' + full + '" fill="none" stroke="#315577" stroke-width="26" stroke-linecap="round"/>' +
+        '<path d="' + full + '" fill="none" stroke="#f5cb5b" stroke-width="18" stroke-linecap="round"/>' +
+        '<path d="' + full + '" fill="none" stroke="#fff8d7" stroke-width="8" stroke-dasharray="2 18" stroke-linecap="round"/>' +
+        '<g fill="none" stroke="#57c85b" stroke-width="9" stroke-linecap="round">' + gold + '</g>' + stars
+    };
   }
 
   /* App icons and small UI icons (decorative: always paired with text) */
@@ -726,14 +972,15 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     key: '<circle cx="8" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="2.4"/><path d="M12 12h9m-3 0v4m-3-4v3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
     hook: '<path d="M12 3v11a4 4 0 0 1-8 0m8-11 0 0M9 6h6" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/><path d="M12 14a4 4 0 0 0 8 0v-3" fill="none" stroke="currentColor" stroke-width="2.4" stroke-linecap="round"/>',
     mask: '<path d="M4 5h16v7c0 5-4 8-8 8s-8-3-8-8z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M8 10h2m4 0h2M9 15c2 1.5 4 1.5 6 0" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round"/>',
-    shield: '<path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m8.500 12 2.500 2.500 4.500-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>'
+    shield: '<path d="M12 3 4 6v6c0 5 3.500 8 8 9 4.500-1 8-4 8-9V6z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="m8.500 12 2.500 2.500 4.500-5" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linecap="round" stroke-linejoin="round"/>',
+    case: '<path d="M3 7h7l2 2h9v10H3z" fill="none" stroke="currentColor" stroke-width="2.2" stroke-linejoin="round"/><path d="M3 11h18" fill="none" stroke="currentColor" stroke-width="2.2"/>'
   };
   function icon(name, cls) {
     const filled = ['home', 'flame', 'bolt', 'heart', 'star', 'lock'].indexOf(name) >= 0;
     return '<svg class="ic ' + (cls || '') + '" viewBox="0 0 24 24" aria-hidden="true" focusable="false"' + (filled ? ' fill="currentColor"' : '') + '>' + ICONS[name] + '</svg>';
   }
 
-  root.XArt = { pixel: pixel, bot: bot, icon: icon };
+  root.XArt = { pixel: pixel, bot: bot, icon: icon, scene: scene, goal: goal, gate: gate, route: route, THEMES: THEMES, THEME_ORDER: THEME_ORDER };
 })(typeof self !== 'undefined' ? self : this);
 
 </script>
@@ -745,15 +992,27 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
   const L = window.XLogic, A = window.XArt, icon = A.icon;
   const root = document.getElementById('app');
   const KEY = 'xdata.v1';
-  let C = null, LS = [], QB = {}, S = null;
-  const UI = { screen: 'route', yl: null, al: null, at: null, certName: '', confirmDelete: false, from: 'route', lastKey: '', lastView: '', installEvt: null };
+  let C = null, LS = [], YLS = [], ALS = [], QB = {}, S = null;
+  const UI = { screen: 'route', yl: null, al: null, at: null, certName: '', certLessonId: null, certAwardId: null, confirmDelete: false, from: 'route', lastKey: '', lastView: '', installEvt: null, mood: 'happy' };
   let WG = {}, wn = 0;
 
   const today = () => window.__XDATA_TODAY || L.dateKey(new Date());
   const esc = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const lessonById = id => LS.find(l => l.id === id);
-  const unitOf = l => C.units.find(u => u.id === l.unit);
+  const allUnits = () => C.units.concat(C.adultUnits || []).slice().sort((a, b) => a.order - b.order);
+  const unitOf = l => allUnits().find(u => u.id === l.unit);
   const qs = l => L.questionIds(l).map(id => QB[id]);
+  const awardById = id => (C.adultCertificates || []).find(a => a.id === id);
+  function awardUnlocked(award) {
+    if (!award) return false;
+    const lessons = ALS.filter(l => l.unit === award.unit);
+    const completed = lessons.filter(l => L.adultStatus(l, S) === 'complete');
+    if (completed.length < award.count) return false;
+    return !award.score || award.lessons.every(id => {
+      const lesson = lessonById(id), p = S.adult.progress[id];
+      return lesson && L.adultStatus(lesson, S) === 'complete' && p && p.best_score >= award.score;
+    });
+  }
 
   /* ---------- storage ---------- */
   function deviceId() {
@@ -865,46 +1124,78 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
   }
   function yhead() {
     const st = L.displayStreak(S.streak, S.last_active_date, today());
-    return '<header class="ybar pad">' + A.pixel('happy') +
+    return '<header class="ybar pad">' + A.pixel(UI.mood) +
       '<span class="stat" aria-label="Streak: ' + st + ' days">' + icon('flame') + st + '</span>' +
       '<span class="stat" aria-label="' + S.xp + ' XP">' + icon('bolt') + S.xp + ' XP</span></header>';
   }
   function ahead(left, right) {
-    return '<div class="atop pad"><div class="brand">' + A.bot() + '<span>xData</span></div>' + (right || '') + '</div>';
+    return '<div class="atop pad"><div class="brand">' + A.bot('', UI.mood) + '<span>xData</span></div>' + (right || '') + '</div>';
   }
 
   /* ---------- route picker ---------- */
+  function thumb(key) {
+    const d = 'M70 170 C190 170 150 90 290 100 S380 70 410 70';
+    return '<svg class="thumb" viewBox="0 0 480 220" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' + A.scene(key, 220) +
+      '<path d="' + d + '" fill="none" stroke="#1a0f08" stroke-width="24" stroke-linecap="round" opacity=".5" transform="translate(0 8)"/>' +
+      '<path d="' + d + '" fill="none" stroke="#9a7344" stroke-width="22" stroke-linecap="round"/>' +
+      '<path d="' + d + '" fill="none" stroke="#d9b987" stroke-width="16" stroke-linecap="round" transform="translate(0 -2)"/>' +
+      '<path d="' + d + '" fill="none" stroke="#fff" stroke-width="5" stroke-dasharray="14 12" stroke-linecap="round"/>' +
+      A.gate(70, 170) + A.goal(key, 410, 70, true) + '</svg>';
+  }
   function rRoute() {
     const inst = UI.installEvt ? '<button type="button" class="link" data-act="install">Install this app</button>' : '';
-    const back = S.route ? '<button type="button" class="link" data-act="resume">Back to my path</button>' : '';
-    return '<div class="shell"><div class="route-screen pad"><h1>xData</h1><p class="lead">' + esc(C.app.tagline) + '</p>' +
+    const back = S.route ? '<button type="button" class="btn btn-resume" data-act="resume">Back to my path</button>' : '';
+    const deco = '<div class="deco" aria-hidden="true"><i style="left:6%;top:9%;width:26px;height:26px;transform:rotate(14deg)"></i><i style="left:84%;top:6%;width:20px;height:20px;animation-delay:-2s"></i><i style="left:92%;top:44%;width:30px;height:30px;animation-delay:-4s;transform:rotate(-10deg)"></i><i style="left:3%;top:58%;width:18px;height:18px;animation-delay:-1s"></i><i style="left:70%;top:82%;width:24px;height:24px;animation-delay:-3s"></i></div>';
+    return '<div class="shell"><div class="route-screen pad">' + deco +
+      '<header class="hero"><div class="hero-bubble">Hi, I am Pixel! Which path is yours?</div>' +
+      '<div class="hero-fox">' + A.pixel(UI.mood) + '<span class="hero-shadow"></span></div>' +
+      '<h1 class="logo"><span>x</span>Data</h1><p class="lead">' + esc(C.app.tagline) + '</p></header>' +
+      '<ol class="how" aria-label="How it works"><li>' + icon('book') + '<span>Learn</span></li><li>' + icon('star') + '<span>Practise</span></li><li>' + icon('shield') + '<span>Stay safe</span></li></ol>' +
       '<div class="route-cards">' +
-      '<section class="route-card" aria-label="Under 18">' + A.pixel('happy') + '<div class="rc-body"><h2>Under 18</h2><p>Games, XP, streaks and Pixel the fox.</p><button type="button" class="btn" data-act="route" data-r="youth">Play</button></div></section>' +
-      '<section class="route-card" aria-label="18 and over">' + A.bot() + '<div class="rc-body"><h2>18 and over</h2><p>An online course with articles, discussion and tests.</p><button type="button" class="btn btn-course" data-act="route" data-r="adult">Start course</button></div></section>' +
-      '</div><div class="route-foot"><p>Pick the path for your age. We store an age band, never your date of birth. The full app will check age at sign-up.</p>' +
-      back + '<button type="button" class="link" data-act="privacy">Privacy and your data</button>' + inst + '</div></div></div>';
+      '<section class="route-card youth-c" aria-label="Under 18">' + thumb('data') +
+      '<div class="rc-body"><div class="rc-top">' + A.pixel('happy') + '<div><h2>Under 18</h2><p class="small muted">The game path</p></div></div>' +
+      '<p>Explore six planets, learn online-safety skills, earn stars and collect badges with Pixel.</p>' +
+      '<div class="rc-feats"><span>' + icon('flame') + 'Streaks</span><span>' + icon('star') + 'Stars</span><span>' + icon('bolt') + 'XP</span></div>' +
+      '<button type="button" class="btn btn-block" data-act="route" data-r="youth">Play</button></div></section>' +
+      '<section class="route-card adult-c" aria-label="18 and over">' + thumb('ai') +
+      '<div class="rc-body"><div class="rc-top">' + A.bot() + '<div><h2>18 and over</h2><p class="small muted">The online course</p></div></div>' +
+      '<p>Explore 15 orbital pathways and open courtroom case files with detailed lessons, guided exercises and tests.</p>' +
+      '<div class="rc-feats"><span>' + icon('case') + '15 pathways</span><span>' + icon('check') + 'Case exercises</span><span>' + icon('shield') + 'Statement</span></div>' +
+      '<button type="button" class="btn btn-course btn-block" data-act="route" data-r="adult">Start course</button></div></section>' +
+      '</div><div class="route-foot">' + back + '<p>Pick the path for your age. We store an age band, never your date of birth. The full app will check age at sign-up.</p>' +
+      '<button type="button" class="link" data-act="privacy">Privacy and your data</button>' + inst + '</div></div></div>';
   }
 
   /* ---------- under-18: learn ---------- */
   function rLearn() {
-    const st = L.youthStatuses(LS, S), byId = {}; st.forEach(s => { byId[s.id] = s.status; });
+    const st = L.youthStatuses(YLS, S), byId = {}; st.forEach(s => { byId[s.id] = s.status; });
     const tips = C.tips, tip = tips[S.tip % tips.length];
-    const offs = [0, 46, 0, -46]; let gi = 0;
     const units = C.units.slice().sort((a, b) => a.order - b.order).map((u, ui) => {
-      const nodes = LS.filter(l => l.unit === u.id).map(l => {
-        const status = byId[l.id], off = offs[gi % 4]; gi++;
-        const p = S.youth.progress[l.id] || {};
+      const th = A.THEMES[u.id] || A.THEMES['your-data'];
+      const ls = YLS.filter(l => l.unit === u.id), n = ls.length, H = 200 + 130 * n;
+      const doneCount = ls.filter(l => byId[l.id] === 'complete').length;
+      const rt = A.route(n, H, doneCount);
+      const pct = (v, t) => (v / t * 100).toFixed(2) + '%';
+      const nodes = ls.map((l, i) => {
+        const status = byId[l.id], p = S.youth.progress[l.id] || {}, pt = rt.pts[i + 1];
         let inner;
-        if (status === 'complete') inner = '<span class="stars">' + [1, 2, 3].map(n => icon('star', n > (p.stars || 0) ? 'off' : '')).join('') + '</span>';
+        if (status === 'complete') inner = '<span class="stars">' + [1, 2, 3].map(k => icon('star', k > (p.stars || 0) ? 'off' : '')).join('') + '</span>';
         else if (status === 'locked') inner = icon('lock');
         else inner = icon('star');
         const label = l.title + ', ' + (status === 'complete' ? 'complete, ' + (p.stars || 0) + ' of 3 stars' : status);
-        return '<div class="node-wrap" style="transform:translateX(' + off + 'px)">' +
-          (status === 'available' ? '<span class="start-marker">START</span><span class="path-pixel" aria-hidden="true">' + A.pixel('happy') + '</span>' : '') +
+        return '<div class="node-wrap" style="left:' + pct(pt[0], 480) + ';top:' + pct(pt[1], H) + '">' +
+          (status === 'available' ? '<span class="start-marker">START</span><span class="path-pixel' + (pt[0] < 240 ? ' r' : '') + '" aria-hidden="true">' + A.pixel('happy') + '</span>' : '') +
           '<button type="button" class="node ' + status + '" data-act="' + (status === 'locked' ? 'locked' : 'startY') + '" data-id="' + l.id + '" aria-label="' + esc(label) + '">' + inner + '</button>' +
           '<span class="node-label">' + esc(l.title) + '</span></div>';
       }).join('');
-      return '<section aria-label="' + esc(u.title) + '"><div class="unit-banner" style="background:' + u.colour + '"><div class="eyebrow">Section 1, Unit ' + (ui + 1) + '</div><h2>' + esc(u.title) + '</h2></div><div class="path">' + nodes + '</div></section>';
+      const gp = rt.pts[rt.pts.length - 1], sp = rt.pts[0];
+      const art = '<svg viewBox="0 0 480 ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+        A.scene(th.key, H, ui) + rt.svg + A.gate(sp[0], sp[1]) + A.goal(th.key, gp[0], gp[1], doneCount === n && n > 0) + '</svg>';
+      const status = doneCount === n ? 'Unit complete' : doneCount + ' of ' + n + ' lessons done';
+      return '<section class="mapframe" aria-label="' + esc(u.title) + ' map">' +
+        '<header class="maphead" style="background:' + u.colour + '"><div class="eyebrow">Planetary route · System ' + String(ui + 1).padStart(2, '0') + '</div><h2>' + esc(u.title) + '</h2><p>' + esc(u.planet || th.planet) + ' · ' + esc(th.tag) + ' · ' + status + '</p></header>' +
+        '<div class="map planet-map" style="aspect-ratio:480/' + H + '">' + art + nodes + '</div>' +
+        '<div class="legend"><span>Rocket dock</span><span>' + icon('star') + ' Planet trail</span><span>' + icon('check') + ' Explored</span><span>' + icon('lock') + ' Locked</span></div></section>';
     }).join('');
     return '<div class="shell youth">' + yhead() + '<main class="main pad">' +
       '<button type="button" class="tip" data-act="tip">' + A.pixel('happy') + '<span>' + esc(tip) + '</span></button>' + units + '</main>' + tabbar('youth') + '</div>';
@@ -958,11 +1249,11 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
 
   /* ---------- under-18: dashboard ---------- */
   function rDash() {
-    const lv = L.levelInfo(S.xp), tot = L.youthTotals(LS, S), st = L.displayStreak(S.streak, S.last_active_date, today());
+    const lv = L.levelInfo(S.xp), tot = L.youthTotals(YLS, S), st = L.displayStreak(S.streak, S.last_active_date, today());
     const bars = L.weekBars(S.xp_log, today()), max = Math.max.apply(null, bars.map(b => b.xp).concat([10]));
     const flames = L.streakRow(S.xp_log, today());
-    const mastery = L.unitMastery(C, LS, S);
-    const focus = L.focusNext(LS, S);
+    const mastery = L.unitMastery(C, YLS, S);
+    const focus = L.focusNext(YLS, S);
     let focusHtml;
     if (focus.kind === 'practise') focusHtml = '<p>Practise <b>' + esc(focus.lesson.title) + '</b> (best ' + focus.best + '/' + focus.of + ')</p><button type="button" class="btn btn-blue" data-act="startY" data-id="' + focus.lesson.id + '">Practise</button>';
     else if (focus.kind === 'next') focusHtml = '<p>Next up: <b>' + esc(focus.lesson.title) + '</b></p><button type="button" class="btn btn-blue" data-act="startY" data-id="' + focus.lesson.id + '">Start</button>';
@@ -971,7 +1262,7 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     return '<div class="shell youth">' + yhead() + '<main class="main pad">' +
       '<div class="levelcard">' + A.pixel('happy') + '<div><h2>Level ' + lv.level + '</h2><div class="xpbar" role="progressbar" aria-label="XP into this level" aria-valuemin="0" aria-valuemax="100" aria-valuenow="' + lv.into + '"><i style="width:' + lv.into + '%"></i></div><span class="small muted">' + lv.into + ' / 100 XP to the next level</span></div></div>' +
       '<div class="tiles"><div class="tile"><b>' + st + '</b><span>Day streak</span></div><div class="tile"><b>' + S.xp + '</b><span>Total XP</span></div>' +
-      '<div class="tile"><b>' + tot.lessonsDone + '/' + LS.length + '</b><span>Lessons done</span></div><div class="tile"><b>' + tot.stars + '</b><span>Stars</span></div></div>' +
+      '<div class="tile"><b>' + tot.lessonsDone + '/' + YLS.length + '</b><span>Lessons done</span></div><div class="tile"><b>' + tot.stars + '</b><span>Stars</span></div></div>' +
       '<section class="card"><h2>XP this week</h2><div class="bars">' + bars.map(b => '<div><span>' + b.xp + '</span><i class="' + (b.xp ? '' : 'zero') + '" style="height:' + Math.round(b.xp / max * 80) + 'px"></i><span>' + b.initial + '</span></div>').join('') + '</div></section>' +
       '<section class="card"><h2>Streak</h2><div class="flames">' + flames.map(f => '<span><span class="dot ' + (f.on ? 'on' : '') + '">' + icon('flame') + '</span>' + f.initial + '</span>').join('') + '</div></section>' +
       '<section class="card"><h2>Topic mastery</h2>' + mastery.map(m => '<div class="mrow"><div class="top"><span>' + esc(m.title) + '</span><b>' + m.pct + '%</b></div><div class="track"><i style="width:' + m.pct + '%;background:' + unitColour[m.unit] + '"></i></div></div>').join('') + '</section>' +
@@ -995,23 +1286,57 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
   }
 
   /* ---------- 18+: course ---------- */
+  function adultMap(u, wi) {
+    const th = A.THEMES.court;
+    const ls = ALS.filter(l => l.unit === u.id), n = ls.length, H = 200 + 130 * n;
+    const sts = ls.map(l => L.adultStatus(l, S));
+    const doneCount = sts.filter(x => x === 'complete').length;
+    const rt = A.route(n, H, doneCount);
+    const pct = (v, t) => (v / t * 100).toFixed(2) + '%';
+    let marked = false;
+    const nodes = ls.map((l, i) => {
+      const st = sts[i], pt = rt.pts[i + 1], p = S.adult.progress[l.id] || {};
+      const first = st !== 'complete' && !marked; if (first) marked = true;
+      const file = u.caseFile ? u.caseFile.reference : 'FOUNDATION ' + String(wi + 1).padStart(2, '0');
+      const label = file + ', ' + l.title + ', ' + (st === 'complete' ? 'complete' : st === 'in-progress' ? 'in progress, ' + p.steps_completed + ' of ' + l.steps.length + ' steps' : 'not started');
+      return '<div class="node-wrap" style="left:' + pct(pt[0], 480) + ';top:' + pct(pt[1], H) + '">' +
+        (first ? '<span class="start-marker">' + (st === 'in-progress' ? 'CONTINUE FILE' : 'OPEN FILE') + '</span>' : '') +
+        '<button type="button" class="node ' + (st === 'complete' ? 'complete' : 'available') + '" data-act="openA" data-id="' + l.id + '" aria-label="' + esc(label) + '">' + icon(st === 'complete' ? 'check' : 'case') + '</button>' +
+        '<span class="node-label">' + esc(file) + '<br>' + esc(l.title) + '</span></div>';
+    }).join('');
+    const gp = rt.pts[rt.pts.length - 1], sp = rt.pts[0];
+    const art = '<svg viewBox="0 0 480 ' + H + '" preserveAspectRatio="xMidYMid slice" aria-hidden="true" focusable="false">' +
+      A.scene(th.key, H, wi) + rt.svg + A.gate(sp[0], sp[1]) + A.goal(th.key, gp[0], gp[1], doneCount === n && n > 0) + '</svg>';
+    const status = doneCount === n ? 'Docket closed' : doneCount + ' of ' + n + ' files reviewed';
+    const file = u.caseFile || { reference: 'FOUNDATION ' + String(wi + 1).padStart(2, '0'), subtitle: 'Core knowledge and practice' };
+    return '<section class="mapframe" aria-label="Courtroom case file ' + (wi + 1) + ': ' + esc(u.title) + '">' +
+      '<header class="maphead"><div class="eyebrow">Courtroom · ' + esc(file.reference) + '</div><h2>' + esc(u.title) + '</h2><p>' + esc(file.subtitle) + ' · ' + status + '</p></header>' +
+      '<div class="map case-orbit-map" style="aspect-ratio:480/' + H + '">' + art + nodes + '</div>' +
+      '<div class="legend"><span>Orbital court · ' + esc(th.planet) + '</span><span>' + icon('case') + ' Case-file stations</span><span>★ Evidence planet</span><span>' + icon('check') + ' Reviewed</span></div></section>';
+  }
   function rCourse() {
-    const cp = L.courseProgress(LS, S);
+    const units = allUnits().filter(u => ALS.some(l => l.unit === u.id)), cp = L.courseProgress(ALS, S);
     const btn = cp.pct === 0 ? 'Start course' : cp.pct === 100 ? 'Review course' : 'Continue learning';
-    const weeks = C.units.slice().sort((a, b) => a.order - b.order).map((u, wi) => {
-      const rows = LS.filter(l => l.unit === u.id).map(l => {
+    const weeks = units.map((u, wi) => {
+      const rows = ALS.filter(l => l.unit === u.id).map(l => {
         const status = L.adultStatus(l, S), p = S.adult.progress[l.id] || {};
         const txt = status === 'complete' ? 'Complete' : status === 'in-progress' ? 'In progress · ' + p.steps_completed + ' of ' + l.steps.length + ' steps' : 'Not started';
         const b = status === 'complete' ? 'Review' : status === 'in-progress' ? 'Continue' : 'Start';
         return '<div class="lrow"><span class="radio ' + (status === 'complete' ? 'done' : '') + '" aria-hidden="true">' + (status === 'complete' ? icon('check') : '') + '</span>' +
-          '<div class="info"><b>' + esc(l.title) + '</b><span class="st">' + txt + '</span></div>' +
-          '<button type="button" class="btn ' + (status === 'complete' ? 'btn-outline' : 'btn-course') + '" data-act="openA" data-id="' + l.id + '" aria-label="' + b + ': ' + esc(l.title) + '">' + b + '</button></div>';
+          '<div class="info"><b>' + esc(l.title) + '</b><span class="st">' + txt + '</span></div><div class="actions">' +
+          '<button type="button" class="btn ' + (status === 'complete' ? 'btn-outline' : 'btn-course') + '" data-act="openA" data-id="' + l.id + '" aria-label="' + b + ': ' + esc(l.title) + '">' + b + '</button>' +
+          (status === 'complete' && !(C.adultCertificates || []).some(a => a.unit === l.unit) ? '<button type="button" class="btn btn-course" data-act="certCase" data-id="' + l.id + '" aria-label="Certificate: ' + esc(l.title) + '">Certificate</button>' : '') + '</div></div>';
       }).join('');
-      return '<section class="week"><div class="eyebrow">Week ' + (wi + 1) + '</div><h2>' + esc(u.title) + '</h2>' + rows + '</section>';
+      return adultMap(u, wi) + '<section class="week"><div class="eyebrow">' + (u.caseFile ? 'Case file ' + esc(u.caseFile.reference) : 'Foundation pathway ' + (wi + 1)) + '</div><h2>' + esc(u.title) + '</h2>' + rows + '</section>';
     }).join('');
-    return '<div class="shell adult">' + ahead() + '<div class="banner pad"><div class="eyebrow">Online course · Free</div><h1>' + esc(C.course.title) + '</h1><p>' + esc(C.course.blurb) + '</p>' +
+    const oaths = '<section class="card"><h2>Five practice oaths</h2><p class="small muted">Optional personal commitments, saved on this device only. These are not legal promises.</p><div class="list">' +
+      (C.adultOaths || []).map(o => {
+        const chosen = !!S.adult.oaths[o.id];
+        return '<div class="lrow"><div class="info"><b>' + esc(o.title) + '</b><span class="st">' + esc(o.text) + '</span></div><button type="button" class="btn ' + (chosen ? 'btn-outline' : 'btn-course') + '" data-act="oath" data-id="' + esc(o.id) + '" aria-pressed="' + chosen + '">' + (chosen ? 'Chosen' : 'Choose') + '</button></div>';
+      }).join('') + '</div></section>';
+    return '<div class="shell adult">' + ahead() + '<div class="banner pad"><div class="eyebrow">18+ · Courtroom case files</div><h1>' + esc(C.course.title) + '</h1><p>' + esc(C.course.blurb) + '</p>' +
       '<div class="row">' + pbar(cp.pct, 'adult') + '<span>' + cp.pct + '%</span></div><button type="button" class="btn btn-course btn-block" data-act="continueA">' + btn + '</button></div>' +
-      '<main class="main pad"><h2>Course content</h2>' + weeks + '<button type="button" class="link" data-act="privacy">Privacy and your data</button></main>' + tabbar('adult') + '</div>';
+      '<main class="main pad"><h2>Courtroom docket</h2>' + weeks + oaths + '<button type="button" class="link" data-act="privacy">Privacy and your data</button></main>' + tabbar('adult') + '</div>';
   }
   function bubbles(lesson, step, p) {
     return '<div class="bubbles pad" role="group" aria-label="Lesson steps">' + lesson.steps.map((s, i) => {
@@ -1022,8 +1347,8 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
   }
   function rALesson() {
     const al = UI.al, lesson = lessonById(al.id), p = S.adult.progress[lesson.id] || { steps_completed: 0 };
-    const step = al.step, s = lesson.steps[step], u = unitOf(lesson), week = C.units.slice().sort((a, b) => a.order - b.order).findIndex(x => x.id === u.id) + 1;
-    const head = '<div class="ahead pad"><button type="button" class="back" data-act="aback">' + icon('back') + 'Course</button><span class="eyebrow">Week ' + week + ' · ' + esc(lesson.title) + '</span></div>' + bubbles(lesson, step, p);
+    const step = al.step, s = lesson.steps[step], u = unitOf(lesson), week = allUnits().findIndex(x => x.id === u.id) + 1;
+    const head = '<div class="ahead pad"><button type="button" class="back" data-act="aback">' + icon('back') + 'Course</button><span class="eyebrow">Pathway ' + week + ' · ' + esc(lesson.title) + '</span></div>' + bubbles(lesson, step, p);
     const label = (n, t) => '<div class="eyebrow">Step ' + n + ' · ' + t + '</div>';
     const prev = '<button type="button" class="btn btn-outline" data-act="aprev"' + (step === 0 ? ' disabled' : '') + '>Previous</button>';
     let body, bottom, view;
@@ -1050,7 +1375,7 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
         body = '<div class="lesson-body pad">' + label(step + 1, 'Test') + '<h2>Check what you learned</h2><p class="text">' + list.length + ' questions. You need ' + Math.round(C.course.passMark * 100) + '% to pass. Retake as often as you like. Your best score is kept.</p>' + best + '</div>';
         bottom = '<div class="bottom pad">' + prev + '<button type="button" class="btn btn-course" data-act="astart">Start test</button></div>';
       } else if (at.result) {
-        const r = at.result, next = LS[LS.findIndex(l => l.id === lesson.id) + 1];
+        const r = at.result, next = ALS[ALS.findIndex(l => l.id === lesson.id) + 1];
         body = '<div class="lesson-body pad"><div class="result-card">' + A.bot() + '<h1>' + at.correct + ' of ' + list.length + ' · ' + r.pct + '%</h1>' +
           '<p>' + (r.passed ? 'You passed. This lesson is complete.' : 'Not a pass yet. You need ' + Math.round(C.course.passMark * 100) + '%. Review the articles and try again.') + '</p>' +
           '<p class="tag">Best score: ' + (S.adult.progress[lesson.id].best_score) + ' of ' + list.length + '</p></div></div>';
@@ -1069,33 +1394,59 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     return '<div class="shell adult" data-view="' + view + '" data-lesson="' + lesson.id + '">' + ahead() + head + body + bottom + '</div>';
   }
   function rAProgress() {
-    const cp = L.courseProgress(LS, S), done = LS.filter(l => L.adultStatus(l, S) === 'complete').length, avg = L.averageBestScore(LS, S);
-    const weeks = L.weekProgress(C, LS, S), unlocked = L.statementUnlocked(LS, S);
+    const cp = L.courseProgress(ALS, S), done = ALS.filter(l => L.adultStatus(l, S) === 'complete').length, avg = L.averageBestScore(ALS, S);
+    const weeks = L.weekProgress(C, ALS, S), unlocked = L.statementUnlocked(ALS, S);
+    const awards = (C.adultCertificates || []).map(a => {
+      const earned = awardUnlocked(a);
+      return '<div class="lrow"><div class="info"><b>' + esc(a.title) + '</b><span class="st">' + esc(unitOf({ unit: a.unit }).title) + ' · ' + esc(a.requirement) + '</span></div>' +
+        (earned ? '<button type="button" class="btn btn-course" data-act="certAward" data-id="' + esc(a.id) + '">Get certificate</button>' : '<span class="tag">Locked</span>') + '</div>';
+    }).join('');
     return '<div class="shell adult">' + ahead() + '<main class="main pad"><h1>Your progress</h1>' +
-      '<div class="tiles"><div class="tile"><b>' + cp.pct + '%</b><span>Course complete</span></div><div class="tile"><b>' + done + '/' + LS.length + '</b><span>Lessons done</span></div>' +
+      '<div class="tiles"><div class="tile"><b>' + cp.pct + '%</b><span>Course complete</span></div><div class="tile"><b>' + done + '/' + ALS.length + '</b><span>Lessons done</span></div>' +
       '<div class="tile"><b>' + (avg == null ? '–' : avg + '%') + '</b><span>Average test score</span></div><div class="tile"><b>' + S.adult.comments.length + '</b><span>Comments posted</span></div></div>' +
-      '<section class="card"><h2>Progress by week</h2>' + weeks.map(w => '<div class="mrow"><div class="top"><span>Week ' + w.week + ': ' + esc(w.title) + '</span><b>' + w.pct + '%</b></div><div class="track"><i style="width:' + w.pct + '%;background:var(--magenta)"></i></div></div>').join('') + '</section>' +
-      '<section class="pcard ' + (unlocked ? 'ready' : '') + '"><h2>Statement of Participation</h2>' +
-      (unlocked ? '<p>You finished the whole course. Add your name to get your statement.</p><button type="button" class="btn btn-course" data-act="cert">Get my statement</button>' : '<p class="muted">Complete all ' + LS.length + ' lessons to unlock it.</p>') + '</section></main>' + tabbar('adult') + '</div>';
+      '<section class="card"><h2>Progress by pathway</h2>' + weeks.map(w => '<div class="mrow"><div class="top"><span>Pathway ' + w.week + ': ' + esc(w.title) + '</span><b>' + w.pct + '%</b></div><div class="track"><i style="width:' + w.pct + '%;background:var(--magenta)"></i></div></div>').join('') + '</section>' +
+      '<section class="card"><h2>Pathway certificates</h2><p class="small muted">Each new adult pathway has three milestones. The distinction award requires 5/6 or better on every lesson test.</p>' + awards + '</section>' +
+      '<section class="pcard ' + (unlocked ? 'ready' : '') + '"><h2>Course certificate</h2>' +
+      (unlocked ? '<p>You finished every pathway. Add your name to create a printable course certificate.</p><button type="button" class="btn btn-course" data-act="cert">Get course certificate</button>' : '<p class="muted">Complete all ' + ALS.length + ' lessons to unlock it.</p>') + '</section></main>' + tabbar('adult') + '</div>';
   }
   function certDate() { return L.parseKey(today()).toLocaleDateString('en-GB', { day: 'numeric', month: 'long', year: 'numeric' }); }
   function rCert() {
-    const standalone = !!window.XDATA_STANDALONE;
+    const lesson = UI.certLessonId ? lessonById(UI.certLessonId) : null;
+    const unit = lesson ? unitOf(lesson) : null;
+    const award = UI.certAwardId ? awardById(UI.certAwardId) : null;
+    const awardUnit = award ? allUnits().find(u => u.id === award.unit) : null;
+    const pathway = award ? awardUnit.title : lesson ? lesson.title : C.course.title;
+    const wording = award
+      ? 'completed the ' + award.level + ' level of the ' + awardUnit.title + ' pathway.'
+      : lesson
+      ? 'completed the ' + (unit && unit.caseFile ? 'case file ' + unit.caseFile.reference + ': ' : '') + lesson.title + ' pathway.'
+      : 'completed all ' + ALS.length + ' lessons across ' + allUnits().length + ' pathways in the xData course.';
+    const certificateTitle = award ? award.title : lesson ? 'Certificate of Pathway Completion' : 'Certificate of Course Completion';
     return '<div class="shell adult">' + ahead() + '<main class="main pad"><div class="ahead no-print"><button type="button" class="back" data-act="tab" data-t="aprogress">' + icon('back') + 'Progress</button></div>' +
-      '<div class="field no-print"><label for="certname">Name on the statement</label><input id="certname" data-in="certname" autocomplete="off" value="' + esc(UI.certName) + '" placeholder="Your name"><span class="small muted">Your name is used here only and is not saved.</span></div>' +
-      '<div class="cert" id="cert">' + A.bot() + '<p class="eyebrow">xData</p><h1>Statement of Participation</h1><p>This statement shows that</p><div class="who" id="certwho">' + esc(UI.certName) + '</div>' +
-      '<p>completed all ' + LS.length + ' lessons of <b>' + esc(C.course.title) + '</b> on ' + certDate() + '.</p><p class="small">This is a statement of participation, not an accredited qualification.</p></div>' +
-      (standalone ? '<p class="small muted no-print">Print and download work in the installed app.</p>' : '<div class="bottom no-print" style="position:static;border:0;padding:0"><button type="button" class="btn btn-outline" data-act="print">Print or save as PDF</button><button type="button" class="btn btn-course" data-act="download">Download image</button></div>') +
+      '<div class="field no-print"><label for="certname">Name on the certificate</label><input id="certname" data-in="certname" autocomplete="off" value="' + esc(UI.certName) + '" placeholder="Your name"><span class="small muted">Your name is used here only and is not saved.</span></div>' +
+      '<div class="cert" id="cert">' + A.bot('', 'proud') + '<span class="cert-seal">' + icon('check') + '</span><p class="eyebrow">xData · Learning achievement</p><h1>' + certificateTitle + '</h1><p>This certificate recognises that</p><div class="who" id="certwho">' + esc(UI.certName) + '</div>' +
+      '<p class="cert-course">' + wording + '</p><p><b>' + esc(pathway) + '</b></p><p>Completed ' + certDate() + '</p><p class="small">A learning achievement certificate, not an accredited qualification or independent verification of identity.</p></div>' +
+      '<div class="cert-actions no-print"><button type="button" class="btn btn-outline" data-act="print">Print or save as PDF</button><button type="button" class="btn btn-course" data-act="download">Download certificate SVG</button></div>' +
       '</main></div>';
   }
   function certSvg() {
     const name = UI.certName || 'Learner';
-    const x = s => String(s).replace(/[&<>]/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;' }[c]));
-    return '<svg xmlns="http://www.w3.org/2000/svg" width="1000" height="700" viewBox="0 0 1000 700" font-family="Arial, sans-serif"><rect width="1000" height="700" fill="#fff"/><rect x="24" y="24" width="952" height="652" fill="none" stroke="#22103A" stroke-width="6"/>' +
-      '<text x="500" y="150" text-anchor="middle" font-size="26" fill="#8F0069" letter-spacing="6">XDATA</text><text x="500" y="230" text-anchor="middle" font-size="54" font-weight="700" fill="#22103A">Statement of Participation</text>' +
-      '<text x="500" y="300" text-anchor="middle" font-size="24" fill="#1B2437">This statement shows that</text><text x="500" y="380" text-anchor="middle" font-size="46" font-weight="700" fill="#1B2437">' + x(name) + '</text><line x1="250" y1="400" x2="750" y2="400" stroke="#C2008F" stroke-width="3"/>' +
-      '<text x="500" y="460" text-anchor="middle" font-size="24" fill="#1B2437">completed all ' + LS.length + ' lessons of ' + x(C.course.title) + '</text><text x="500" y="500" text-anchor="middle" font-size="24" fill="#1B2437">on ' + certDate() + '.</text>' +
-      '<text x="500" y="600" text-anchor="middle" font-size="18" fill="#4F5B73">A statement of participation, not an accredited qualification.</text></svg>';
+    const lesson = UI.certLessonId ? lessonById(UI.certLessonId) : null, unit = lesson ? unitOf(lesson) : null;
+    const award = UI.certAwardId ? awardById(UI.certAwardId) : null;
+    const awardUnit = award ? allUnits().find(u => u.id === award.unit) : null;
+    const title = award ? award.title : lesson ? 'Certificate of Pathway Completion' : 'Certificate of Course Completion';
+    const description = award
+      ? 'completed the ' + award.level + ' level of the ' + awardUnit.title + ' pathway.'
+      : lesson
+      ? 'completed the ' + (unit && unit.caseFile ? 'case file ' + unit.caseFile.reference + ': ' : '') + lesson.title + ' pathway.'
+      : 'completed all ' + ALS.length + ' lessons across ' + allUnits().length + ' pathways in the xData course.';
+    const certificatePathway = award ? awardUnit.title : lesson ? lesson.title : C.course.title;
+    const x = s => String(s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&apos;' }[c]));
+    return '<svg xmlns="http://www.w3.org/2000/svg" width="1200" height="850" viewBox="0 0 1200 850" font-family="Arial, sans-serif"><rect width="1200" height="850" fill="#fffdf6"/><rect x="24" y="24" width="1152" height="802" fill="none" stroke="#76512f" stroke-width="10"/><rect x="44" y="44" width="1112" height="762" fill="none" stroke="#d7bb7a" stroke-width="2"/>' +
+      '<text x="600" y="150" text-anchor="middle" font-size="28" fill="#76512f" letter-spacing="8">XDATA · LEARNING ACHIEVEMENT</text><text x="600" y="260" text-anchor="middle" font-size="54" font-weight="700" fill="#402943">' + title + '</text>' +
+      '<text x="600" y="345" text-anchor="middle" font-size="28" fill="#1B2437">This certificate recognises that</text><text x="600" y="445" text-anchor="middle" font-size="52" font-weight="700" fill="#1B2437">' + x(name) + '</text><line x1="300" y1="470" x2="900" y2="470" stroke="#b98524" stroke-width="4"/>' +
+      '<text x="600" y="545" text-anchor="middle" font-size="28" fill="#1B2437">' + x(description) + '</text><text x="600" y="610" text-anchor="middle" font-size="24" font-weight="700" fill="#402943">' + x(certificatePathway) + '</text><text x="600" y="665" text-anchor="middle" font-size="24" fill="#1B2437">Completed ' + x(certDate()) + '</text>' +
+      '<text x="600" y="760" text-anchor="middle" font-size="18" fill="#4F5B73">A learning achievement certificate, not an accredited qualification or independent verification of identity.</text></svg>';
   }
 
   /* ---------- privacy and data ---------- */
@@ -1106,14 +1457,14 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     const ls = LS.map(l => '<li>' + esc(l.title) + ': ' + (l.status === 'draft' ? 'draft, awaiting review' : 'reviewed ' + esc(l.reviewed)) + '. Sources: ' + esc(l.sources.join('; ')) + '.</li>').join('');
     return '<div class="shell ' + kind + '">' + head + '<main class="main pad"><div class="ahead"><button type="button" class="back" data-act="pback">' + icon('back') + 'Back</button></div>' +
       '<h1>Privacy and your data</h1><div class="prose">' +
-      '<h3>What we keep</h3><ul><li>An age band (under 18 or 18 and over), never your date of birth.</li><li>Your progress, XP, streak and badges.</li><li>A random device code, so counts do not use your name.</li><li>Comments you write (18+ course only), saved on this device.</li></ul>' +
+      '<h3>What we keep</h3><ul><li>An age band (under 18 or 18 and over), never your date of birth.</li><li>Your progress, XP, streak and badges.</li><li>A random device code, so counts do not use your name.</li><li>Comments you write (18+ course only), saved on this device.</li><li>Optional adult practice oaths you choose, saved on this device.</li></ul>' +
       '<h3>Where it lives</h3><p>' + (sends ? 'Your progress stays on this device. Anonymous counts (which lessons were started or finished, and whether answers were right) are sent to help improve the lessons. They carry a random code, a lesson and a date, nothing else.' : 'Everything stays on this device. Nothing is sent anywhere in this version.') + '</p>' +
       '<h3>What we never do</h3><ul><li>No adverts.</li><li>No selling data.</li><li>No third-party tracking.</li><li>No public chat or comments for under 18s.</li></ul>' +
       '<h3>Need help?</h3><ul><li>Forward scam texts to 7726 (free).</li><li>Forward scam emails to report@phishing.gov.uk.</li><li>Under 18 and worried? Childline: 0800 1111 (free).</li></ul>' +
       '<h3>About the lessons</h3><ul>' + ls + '</ul><p class="small muted">This is not legal advice. Check current ICO guidance for your own situation.</p></div>' +
       '<section class="card"><h2>Your choices</h2><p class="small">Events stored on this device: ' + S.events.length + '</p>' +
       (UI.confirmDelete
-        ? '<div class="confirm" role="alertdialog"><p><b>Delete everything?</b> This removes your progress, XP, badges and comments from this device. It cannot be undone.</p><div class="row"><button type="button" class="btn btn-ghost" data-act="delno">Keep</button><button type="button" class="btn btn-red" data-act="delyes">Delete</button></div></div>'
+        ? '<div class="confirm" role="alertdialog"><p><b>Delete everything?</b> This removes your progress, XP, badges, comments and chosen oaths from this device. It cannot be undone.</p><div class="row"><button type="button" class="btn btn-ghost" data-act="delno">Keep</button><button type="button" class="btn btn-red" data-act="delyes">Delete</button></div></div>'
         : '<button type="button" class="btn btn-red btn-block" data-act="delask">Delete my data</button>') + '</section></main></div>';
   }
 
@@ -1139,12 +1490,13 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
   /* ---------- actions ---------- */
   function startYouth(id) {
     UI.yl = { id: id, idx: 0, hearts: L.MAX_HEARTS, correct: 0, sel: [], checked: false, right: null, quit: false, done: null, out: false };
-    ev('lesson_started', id); UI.screen = 'ylesson'; render();
+    UI.mood = 'thinking'; ev('lesson_started', id); UI.screen = 'ylesson'; render();
   }
   function openAdult(id, step) {
     const l = lessonById(id), p = S.adult.progress[id];
     const st = L.adultStatus(l, S);
     UI.al = { id: id, step: step != null ? step : (st === 'in-progress' ? Math.min(p.steps_completed, l.steps.length - 1) : 0), draft: '', warn: '' };
+    UI.mood = 'thinking';
     UI.at = null;
     if (st === 'not-started') ev('lesson_started', id);
     UI.screen = 'alesson'; render();
@@ -1167,24 +1519,25 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     hot(el) {
       el.setAttribute('aria-pressed', 'true');
       const box = el.closest('.wgt').querySelector('.expl'); box.textContent = el.dataset.note; box.classList.remove('empty');
-      widgetUsed(el);
+      UI.mood = 'surprised'; widgetUsed(el);
     },
     flow(el) {
       const open = el.getAttribute('aria-expanded') === 'true';
-      el.setAttribute('aria-expanded', String(!open)); el.querySelector('.fnote').hidden = open; widgetUsed(el);
+      el.setAttribute('aria-expanded', String(!open)); el.querySelector('.fnote').hidden = open; UI.mood = open ? 'thinking' : 'surprised'; widgetUsed(el);
     },
     /* under-18 lesson */
     ynext() { UI.yl.idx++; UI.yl.sel = []; render(); },
     pick(el) {
       const st = UI.screen === 'ylesson' ? UI.yl : UI.at, lesson = lessonById(currentLessonId());
       const q = UI.screen === 'ylesson' ? qs(lesson)[st.idx - L.articles(lesson).length] : qs(lesson)[st.qi];
-      st.sel = toggleSel(st.sel, q, Number(el.dataset.i)); render();
+      st.sel = toggleSel(st.sel, q, Number(el.dataset.i)); UI.mood = 'thinking'; render();
     },
     chip(el) { H.pick(el); },
     ycheck() {
       const ss = UI.yl, lesson = lessonById(ss.id), q = qs(lesson)[ss.idx - L.articles(lesson).length];
       if (!ss.sel.length) return;
       ss.checked = true; ss.right = L.isCorrect(q, ss.sel);
+      UI.mood = ss.right ? 'proud' : 'sad';
       if (ss.right) ss.correct++; else ss.hearts--;
       ev('question_answered', lesson.id, ss.right); render();
     },
@@ -1192,17 +1545,18 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
       const ss = UI.yl, lesson = lessonById(ss.id), arts = L.articles(lesson), list = qs(lesson);
       if (ss.hearts <= 0) { ss.out = true; render(); return; }
       if (ss.idx - arts.length === list.length - 1) {
-        ss.done = L.completeYouthLesson(S, LS, lesson, { correct: ss.correct, heartsLeft: ss.hearts }, today());
+        ss.done = L.completeYouthLesson(S, YLS, lesson, { correct: ss.correct, heartsLeft: ss.hearts }, today());
+        UI.mood = 'proud';
         ev('lesson_completed', lesson.id); save(); render(); return;
       }
-      ss.idx++; ss.sel = []; ss.checked = false; ss.right = null; render();
+      ss.idx++; ss.sel = []; ss.checked = false; ss.right = null; UI.mood = 'thinking'; render();
     },
     yquit() { UI.yl.quit = true; render(); },
     ystay() { UI.yl.quit = false; render(); },
     yleave() { UI.screen = 'learn'; render(); },
     yretry() { startYouth(UI.yl.id); },
     /* 18+ */
-    continueA() { const f = L.firstUnfinished(LS, S); if (f) openAdult(f.lesson.id, f.step); else openAdult(LS[0].id, 0); },
+    continueA() { const f = L.firstUnfinished(ALS, S); if (f) openAdult(f.lesson.id, f.step); else openAdult(ALS[0].id, 0); },
     openA(el) {
       const l = lessonById(el.dataset.id);
       openAdult(l.id, L.adultStatus(l, S) === 'complete' ? 0 : null);
@@ -1223,12 +1577,19 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
       S.adult.comments.push({ id: 'c' + Date.now() + S.adult.comments.length, lesson_id: UI.al.id, body: text, status: 'approved', created_at: today() });
       UI.al.draft = ''; UI.al.warn = ''; ev('discussion_posted', UI.al.id); save(); render();
     },
+    oath(el) {
+      const oath = (C.adultOaths || []).find(o => o.id === el.dataset.id);
+      if (!oath) return;
+      S.adult.oaths[oath.id] = !S.adult.oaths[oath.id];
+      save(); render();
+    },
     astart() { UI.at = { qi: 0, sel: [], checked: false, right: null, correct: 0, result: null }; render(); },
     areview() { UI.al.step = 0; UI.at = null; render(); },
     acheck() {
       const at = UI.at, lesson = lessonById(UI.al.id), q = qs(lesson)[at.qi];
       if (!at.sel.length) return;
       at.checked = true; at.right = L.isCorrect(q, at.sel); if (at.right) at.correct++;
+      UI.mood = at.right ? 'proud' : 'sad';
       ev('question_answered', lesson.id, at.right); render();
     },
     anext() {
@@ -1240,12 +1601,26 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
       } else { at.qi++; at.sel = []; at.checked = false; at.right = null; }
       render();
     },
-    cert() { go('cert'); },
+    cert() {
+      if (!L.statementUnlocked(ALS, S)) { toast('Complete every pathway to unlock the course certificate.'); return; }
+      UI.certLessonId = null; UI.certAwardId = null; go('cert');
+    },
+    certCase(el) {
+      const lesson = lessonById(el.dataset.id);
+      if (!lesson || L.adultStatus(lesson, S) !== 'complete') { toast('Complete this pathway to unlock its certificate.'); return; }
+      UI.certLessonId = lesson.id; UI.certAwardId = null; go('cert');
+    },
+    certAward(el) {
+      const award = awardById(el.dataset.id);
+      if (!awardUnlocked(award)) { toast('Meet this certificate milestone to unlock it.'); return; }
+      UI.certAwardId = award.id; UI.certLessonId = null; go('cert');
+    },
     print() { try { window.print(); } catch (e) { toast('Printing is not available here.'); } },
     download() {
       try {
         const blob = new Blob([certSvg()], { type: 'image/svg+xml' }), a = document.createElement('a');
-        a.href = URL.createObjectURL(blob); a.download = 'xdata-statement.svg'; document.body.appendChild(a); a.click(); a.remove();
+        a.href = URL.createObjectURL(blob); a.download = 'xdata-' + (UI.certLessonId || 'course') + '-certificate.svg'; document.body.appendChild(a); a.click(); a.remove();
+        setTimeout(() => URL.revokeObjectURL(a.href), 1000);
       } catch (e) { toast('Download is not available here.'); }
     },
     /* privacy */
@@ -1255,7 +1630,7 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     delno() { UI.confirmDelete = false; render(); },
     delyes() {
       try { localStorage.removeItem(KEY); } catch (e) { /* ignore */ }
-      S = L.newState(deviceId(), today()); UI.confirmDelete = false; UI.yl = null; UI.al = null; UI.at = null; UI.certName = ''; stopSpeech();
+      S = L.newState(deviceId(), today()); UI.confirmDelete = false; UI.yl = null; UI.al = null; UI.at = null; UI.certName = ''; UI.certLessonId = null; UI.certAwardId = null; stopSpeech();
       UI.screen = 'route'; render(); toast('Your data has been deleted.');
     },
     install() { const e = UI.installEvt; if (e) { e.prompt(); UI.installEvt = null; render(); } }
@@ -1311,7 +1686,8 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
       root.innerHTML = '<div class="loading"><div><h1>xData</h1><p>The lessons could not load. Check your connection and try again.</p><button type="button" class="btn" id="retry">Try again</button></div></div>';
       document.getElementById('retry').onclick = init; return;
     }
-    LS = L.orderLessons(C); QB = {}; C.questions.forEach(q => { QB[q.id] = q; });
+    LS = L.orderLessons(C); YLS = LS.filter(l => l.audience !== 'adult'); ALS = LS.filter(l => l.audience === 'adult' || !l.audience);
+    QB = {}; C.questions.forEach(q => { QB[q.id] = q; });
     S = loadState();
     UI.screen = homeScreen(); render();
     if (!window.XDATA_STANDALONE && 'serviceWorker' in navigator && /^https?:$/.test(location.protocol)) {
