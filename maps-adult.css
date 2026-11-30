@@ -1,0 +1,51 @@
+/* =====================================================================
+   xData maps · 18+ orbital courtroom maps
+   Mahogany, brass and parchment. [data-court] picks the hologram accent (0, 1, 2).
+   ===================================================================== */
+
+.adult .mapframe { --frame: #5b3a29; --frame-hi: #d6b56d; --frame-lo: #2a1a12; --head-ink: #f6ead0; background: #120b08; }
+.adult .mapframe .maphead { background: linear-gradient(180deg, #5a3326, #33201a) !important; border-bottom-color: #d6b56d; }
+.adult .mapframe .maphead h2 { color: #f6e2a6; }
+.adult .mapframe .maphead .eyebrow { color: #e7c98c; }
+
+.adult .case-orbit-map {
+  --accent: #62f4ff; --lane: #8f1f31; --lane-edge: #d6b56d; --lane-core: #e8c871;
+  --dock-arch: #5a3a28; --dock-trim: #d6b56d; --dock-glow: #ffe2a8; --dock-base: #b89b70; --dock-post: #3a2415;
+  background: #04060f;
+}
+.adult .case-orbit-map[data-court="1"] { --accent: #ffbc73; }
+.adult .case-orbit-map[data-court="2"] { --accent: #c9a8ff; }
+
+/* the carpet route: crimson runner with brass trim and a stitched centre line */
+.adult .case-orbit-map .lane-shadow { stroke: rgba(0, 0, 0, .5); }
+.adult .case-orbit-map .lane-edge { stroke-width: 26; }
+.adult .case-orbit-map .lane-base { stroke-width: 20; }
+.adult .case-orbit-map .lane-core { stroke-width: 3; stroke-dasharray: 3 9; }
+
+/* warm lamplight, vignette and brass corner brackets above the art, below the nodes */
+.adult .case-orbit-map::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(#d6b56d, #d6b56d) top 8px left 8px / 24px 2px no-repeat,
+    linear-gradient(#d6b56d, #d6b56d) top 8px left 8px / 2px 24px no-repeat,
+    linear-gradient(#d6b56d, #d6b56d) top 8px right 8px / 24px 2px no-repeat,
+    linear-gradient(#d6b56d, #d6b56d) top 8px right 8px / 2px 24px no-repeat,
+    linear-gradient(#d6b56d, #d6b56d) bottom 8px left 8px / 24px 2px no-repeat,
+    linear-gradient(#d6b56d, #d6b56d) bottom 8px left 8px / 2px 24px no-repeat,
+    linear-gradient(#d6b56d, #d6b56d) bottom 8px right 8px / 24px 2px no-repeat,
+    linear-gradient(#d6b56d, #d6b56d) bottom 8px right 8px / 2px 24px no-repeat,
+    radial-gradient(ellipse at 50% 38%, rgba(255, 226, 168, .12), rgba(0, 0, 0, 0) 60%),
+    radial-gradient(ellipse at 50% 50%, rgba(0, 0, 0, 0) 58%, rgba(8, 4, 2, .5) 100%);
+}
+
+/* brass seals as nodes */
+.adult .case-orbit-map .node { border-radius: 22px 22px 18px 18px; border-color: #3a2524; }
+.adult .case-orbit-map .node.available { --nc: #d6a957; --nd: #76512f; border-color: #f6e2a6; color: #30261d; }
+.adult .case-orbit-map .node.complete { --nc: #5ee1d0; --nd: #176f70; border-color: #d9fff8; color: #0b3b38; }
+.adult .case-orbit-map .node-label {
+  max-width: 142px; color: #30261d; font-size: 12px; font-weight: 600; line-height: 1.25; letter-spacing: .01em;
+  background: linear-gradient(#f3e8cd, #e2d3ae); border: 1px solid #b99a60; border-radius: 4px 4px 8px 8px;
+  box-shadow: 0 2px 0 #8a6d3c, 0 6px 8px rgba(0, 0, 0, .4); text-shadow: none;
+}
+.adult .case-orbit-map .start-marker { color: #522d31; border-color: #d6b56d; }
+.adult .case-orbit-map + .legend { background: linear-gradient(#38252a, #241a1e); color: #e7dcc3; border-top: 2px solid rgba(214, 181, 109, .5); }

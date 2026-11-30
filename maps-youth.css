@@ -1,0 +1,44 @@
+/* =====================================================================
+   xData maps · under-18 planet maps
+   Space theme: each unit sets --accent / --lane colours through [data-world].
+   ===================================================================== */
+
+.youth .mapframe { --frame: #1d4a7a; --frame-hi: #62f4ff; --frame-lo: #08142e; background: #050a1c; }
+.youth .mapframe .maphead { border-bottom-color: #62f4ff; }
+
+.youth .planet-map {
+  --accent: #62f4ff; --accent-d: #12618f; --lane: #2a8fff; --lane-edge: #082a5c; --lane-core: #d9fbff;
+  --dock-arch: #344b87; --dock-trim: #6feaff; --dock-glow: #08b8ed; --dock-base: #6e7ba6; --dock-post: #26386e;
+  background: #050a1c;
+}
+.youth .planet-map[data-world="planet-data"] { --accent: #62f4a0; --accent-d: #12714a; --lane: #27c27a; --lane-edge: #07422a; --lane-core: #e0ffe9; --dock-trim: #62f4a0; --dock-glow: #22c277; }
+.youth .planet-map[data-world="planet-signal"] { --accent: #62d8ff; --accent-d: #11659b; --lane: #2a8fff; --lane-edge: #082a5c; --lane-core: #d9fbff; }
+.youth .planet-map[data-world="planet-prism"] { --accent: #ff7bd8; --accent-d: #8a2a82; --lane: #a24be8; --lane-edge: #36115f; --lane-core: #ffe0f6; --dock-trim: #ff7bd8; --dock-glow: #c04bf0; }
+.youth .planet-map[data-world="planet-chat"] { --accent: #ffbc73; --accent-d: #9a4f1c; --lane: #f08a5b; --lane-edge: #5a1f20; --lane-core: #fff1d8; --dock-trim: #ffbc73; --dock-glow: #f08a5b; }
+.youth .planet-map[data-world="planet-harbour"] { --accent: #7cf0ff; --accent-d: #12708a; --lane: #1fb7c9; --lane-edge: #06384a; --lane-core: #e2ffff; --dock-trim: #7cf0ff; --dock-glow: #1fb7c9; }
+
+/* HUD overlay: scanlines, vignette and corner brackets sit above the art, below the nodes */
+.youth .planet-map::after {
+  content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
+  background:
+    linear-gradient(var(--accent), var(--accent)) top 8px left 8px / 22px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top 8px left 8px / 2px 22px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top 8px right 8px / 22px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) top 8px right 8px / 2px 22px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom 8px left 8px / 22px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom 8px left 8px / 2px 22px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom 8px right 8px / 22px 2px no-repeat,
+    linear-gradient(var(--accent), var(--accent)) bottom 8px right 8px / 2px 22px no-repeat,
+    radial-gradient(ellipse at 50% 45%, rgba(0, 0, 0, 0) 55%, rgba(2, 4, 16, .55) 100%),
+    repeating-linear-gradient(0deg, rgba(120, 200, 255, .045) 0 1px, rgba(0, 0, 0, 0) 1px 3px);
+  opacity: .9;
+}
+
+/* planet-like nodes with an orbit ring */
+.youth .planet-map .node { border-radius: 50%; border-width: 3px; }
+.youth .planet-map .node.available { --nc: var(--accent); --nd: var(--accent-d); border-color: #eaffff; color: #06223a; }
+.youth .planet-map .node.complete { --nc: #ffd23a; --nd: #a87800; border-color: #fff9d8; }
+.youth .planet-map .node.locked { --nc: #8d97b8; --nd: #3c4670; border-color: #5b6480; }
+.youth .planet-map .node-label { background: rgba(8, 15, 40, .8); border: 1px solid rgba(126, 234, 255, .4); letter-spacing: .02em; }
+.youth .planet-map .start-marker { color: #173b57; border-color: var(--accent); }
+.youth .planet-map + .legend { background: linear-gradient(#0b1533, #070d22); color: #c9e8ff; border-top: 2px solid rgba(98, 244, 255, .35); }

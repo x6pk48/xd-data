@@ -1,0 +1,88 @@
+/* =====================================================================
+   xData maps · shared 3D styling
+   Linked from index.html. Theme files: maps-youth.css (planet maps, under 18)
+   and maps-adult.css (orbital courtroom maps, 18+). The artwork itself is
+   drawn by js/map-art.js; this file styles the frame, nodes, route and animation.
+   ===================================================================== */
+
+/* ---------- bevelled 3D frame ---------- */
+.mapframe {
+  --frame: #4a6382; --frame-hi: #9db9dc; --frame-lo: #1b2a40; --head-ink: #fff;
+  position: relative; overflow: hidden; border: 0; border-radius: 22px; background: #070b1b;
+  perspective: 1200px; perspective-origin: 50% 120%;
+  box-shadow: 0 0 0 3px var(--frame), 0 0 0 5px var(--frame-hi), 0 10px 0 5px var(--frame-lo), 0 26px 36px rgba(0, 0, 0, .45);
+  margin-bottom: 12px;
+}
+.main > .mapframe + .mapframe { margin-top: 4px; }
+.maphead { position: relative; z-index: 3; padding: 12px 16px; color: var(--head-ink); border-bottom: 3px solid var(--frame-hi); box-shadow: 0 6px 14px rgba(0, 0, 0, .35); }
+.maphead::before { content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none; background: linear-gradient(180deg, rgba(255, 255, 255, .22), rgba(255, 255, 255, 0) 55%, rgba(0, 0, 0, .18)); }
+.maphead > * { position: relative; z-index: 1; }
+.maphead .eyebrow { color: rgba(255, 255, 255, .92); }
+.maphead h2 { font-size: 20px; text-transform: uppercase; letter-spacing: .04em; text-shadow: 0 2px 0 rgba(0, 0, 0, .3); }
+.maphead p { font-size: 13px; font-style: italic; color: #fff; margin-top: 2px; }
+
+/* ---------- the map board (tilted slightly for depth) ---------- */
+.map { position: relative; width: 100%; transform-origin: 50% 100%; transform: rotateX(3deg); }
+.map > svg { position: absolute; inset: 0; width: 100%; height: 100%; display: block; overflow: hidden; }
+.scn3d { filter: drop-shadow(0 6px 5px rgba(0, 0, 0, .4)); }
+.gate3d { filter: drop-shadow(0 8px 0 rgba(0, 0, 0, .4)) drop-shadow(0 14px 8px rgba(0, 0, 0, .35)); }
+
+/* ---------- lesson nodes: raised 3D pads ---------- */
+.map .node-wrap { position: absolute; width: 132px; transform: translate(-50%, -34px); gap: 4px; z-index: 2; }
+.map .node {
+  --nc: #1b86d6; --nd: #084f86;
+  position: relative; width: 66px; height: 66px; color: #fff; border: 3px solid #fff3bd; border-radius: 24px 24px 20px 20px;
+  background: radial-gradient(circle at 32% 26%, rgba(255, 255, 255, .75) 0, rgba(255, 255, 255, 0) 38%), radial-gradient(circle at 50% 100%, rgba(0, 0, 0, .28) 0, rgba(0, 0, 0, 0) 60%), var(--nc);
+  box-shadow: 0 2px 0 var(--nd), 0 4px 0 var(--nd), 0 6px 0 var(--nd), 0 8px 0 var(--nd), 0 10px 0 var(--nd), 0 18px 14px rgba(0, 0, 0, .5), inset 0 -5px 8px rgba(0, 0, 0, .22);
+  transform: translateY(-5px); transition: transform .12s, box-shadow .12s;
+}
+.map .node.available { --nc: #1b86d6; --nd: #084f86; border-color: #fff4bf; }
+.map .node.complete { --nc: #ffd23a; --nd: #a87800; border-color: #fff9d8; color: var(--plum); }
+.map .node.locked { --nc: #b9c0d3; --nd: #646c88; border-color: #5b6480; color: #38251b; }
+.map .node:hover { transform: translateY(-9px); }
+.map .node:active { transform: translateY(2px); box-shadow: 0 2px 0 var(--nd), 0 4px 0 var(--nd), 0 8px 8px rgba(0, 0, 0, .5), inset 0 -5px 8px rgba(0, 0, 0, .22); }
+.map .node::after { content: ''; position: absolute; left: 50%; bottom: -26px; width: 56px; height: 12px; border-radius: 50%; background: rgba(0, 0, 0, .38); transform: translateX(-50%); filter: blur(3px); z-index: -1; }
+.map .node.available::before { content: ''; position: absolute; inset: -9px; border-radius: inherit; border: 3px solid var(--nc); opacity: 0; animation: node-ping 2.2s ease-out infinite; pointer-events: none; }
+.map .node-label { padding: 3px 8px; border-radius: 8px; color: #fff; font-size: 13px; transform: translateY(8px); background: rgba(31, 51, 79, .76); text-shadow: 0 1px 3px rgba(0, 0, 0, .8); }
+.map .start-marker { top: -38px; box-shadow: 0 3px 0 rgba(0, 0, 0, .3); }
+.map .path-pixel { left: -64px; top: 2px; width: 52px; }
+.map .path-pixel.r { left: auto; right: -64px; }
+
+/* ---------- route, dock, goal, stars ---------- */
+.lane-shadow { fill: none; stroke: rgba(0, 0, 0, .45); stroke-width: 30; stroke-linecap: round; }
+.lane-edge { fill: none; stroke: var(--lane-edge, #082a5c); stroke-width: 28; stroke-linecap: round; }
+.lane-base { fill: none; stroke: var(--lane, #2a8fff); stroke-width: 20; stroke-linecap: round; }
+.lane-core { fill: none; stroke: var(--lane-core, #d9fbff); stroke-width: 5; stroke-linecap: round; stroke-dasharray: 10 14; animation: lane-flow 1.6s linear infinite; }
+.lane-done { fill: none; stroke: #ffd43b; stroke-width: 9; stroke-linecap: round; filter: drop-shadow(0 0 5px #ffd43b); }
+.dock-arch { fill: var(--dock-arch, #344b87); stroke: var(--dock-trim, #6feaff); }
+.dock-inner { fill: var(--dock-glow, #08b8ed); }
+.dock-base { fill: var(--dock-base, #d6c4a0); }
+.dock-post { fill: var(--dock-post, #26386e); }
+.goal { filter: grayscale(.55) drop-shadow(0 8px 0 rgba(0, 0, 0, .45)) drop-shadow(0 14px 8px rgba(0, 0, 0, .3)); opacity: .8; }
+.goal.on { opacity: 1; filter: drop-shadow(0 0 12px #ffd43b) drop-shadow(0 8px 0 rgba(0, 0, 0, .45)) drop-shadow(0 14px 8px rgba(0, 0, 0, .3)); }
+.mstar { font-size: 40px; text-anchor: middle; fill: #ffd43b; stroke: #b66a14; stroke-width: 3; opacity: .3; filter: drop-shadow(0 4px 0 rgba(0, 0, 0, .45)); }
+.mstar.on { opacity: 1; filter: drop-shadow(0 4px 0 #8a4a0b) drop-shadow(0 0 8px #ffd43b); }
+
+/* ---------- legend ---------- */
+.legend { display: flex; justify-content: space-around; flex-wrap: wrap; gap: 6px 14px; padding: 10px; font-size: 12px; color: #fff; }
+.legend span { display: inline-flex; align-items: center; gap: 4px; white-space: nowrap; }
+.legend .ic { width: 14px; height: 14px; }
+
+/* ---------- ambient animation ---------- */
+.tw { animation: twinkle 3.4s ease-in-out infinite; }
+.drift { animation: cloud-drift 38s ease-in-out infinite alternate; }
+.orbit-spin { stroke-dasharray: 6 8; animation: lane-flow 6s linear infinite; }
+@keyframes twinkle { 0%, 100% { opacity: .95; } 50% { opacity: .25; } }
+@keyframes cloud-drift { from { transform: translateX(-14px); } to { transform: translateX(14px); } }
+@keyframes lane-flow { to { stroke-dashoffset: -24; } }
+@keyframes node-ping { 0% { opacity: .75; transform: scale(.85); } 100% { opacity: 0; transform: scale(1.35); } }
+
+@media (max-width: 380px) {
+  .map .node-wrap { width: 112px; }
+  .map .node-label { font-size: 12px; padding: 2px 6px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .map { transform: none; }
+  .map .node { transition: none; }
+  .map .node.available::before, .tw, .drift, .orbit-spin, .lane-core { animation: none !important; }
+}
