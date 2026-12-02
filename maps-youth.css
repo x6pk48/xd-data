@@ -21,6 +21,8 @@
 .youth .planet-map::after {
   content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
+    repeating-linear-gradient(90deg, rgba(120, 200, 255, .055) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(0deg, rgba(120, 200, 255, .055) 0 1px, transparent 1px 12px),
     linear-gradient(var(--accent), var(--accent)) top 8px left 8px / 22px 2px no-repeat,
     linear-gradient(var(--accent), var(--accent)) top 8px left 8px / 2px 22px no-repeat,
     linear-gradient(var(--accent), var(--accent)) top 8px right 8px / 22px 2px no-repeat,

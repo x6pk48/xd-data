@@ -2,7 +2,7 @@
    xData maps · shared 3D styling
    Linked from index.html. Theme files: maps-youth.css (planet maps, under 18)
    and maps-adult.css (orbital courtroom maps, 18+). The artwork itself is
-   drawn by js/map-art.js; this file styles the frame, nodes, route and animation.
+   drawn by the inline SVG renderer in index.html; this file styles the frame, nodes, route and animation.
    ===================================================================== */
 
 /* ---------- bevelled 3D frame ---------- */
@@ -85,4 +85,68 @@
   .map { transform: none; }
   .map .node { transition: none; }
   .map .node.available::before, .tw, .drift, .orbit-spin, .lane-core { animation: none !important; }
+}
+
+/* ---------- pixel-game map treatment ---------- */
+.shell .mapframe {
+  border: 4px solid var(--frame);
+  border-radius: 0;
+  box-shadow: 0 0 0 3px var(--frame-hi), 0 8px 0 3px var(--frame-lo), 0 14px 0 3px rgba(0, 0, 0, .45);
+}
+.shell .maphead { border-bottom-width: 4px; box-shadow: 0 4px 0 rgba(0, 0, 0, .35); }
+.shell .maphead::before { display: none; }
+.shell .maphead h2 { text-shadow: 2px 2px 0 rgba(0, 0, 0, .5); }
+.shell .map { transform: none; }
+.shell .mapframe .map > svg { shape-rendering: crispEdges; }
+.shell .mapframe .scn3d { filter: drop-shadow(4px 4px 0 rgba(0, 0, 0, .38)); }
+.shell .mapframe .gate3d { filter: drop-shadow(4px 5px 0 rgba(0, 0, 0, .5)); }
+.shell .mapframe .map .node {
+  border-radius: 0;
+  background: var(--nc);
+  box-shadow: 0 0 0 3px var(--nd), 6px 6px 0 3px rgba(0, 0, 0, .62);
+  transform: translateY(-4px);
+  transition: transform .08s steps(2, end);
+}
+.shell .mapframe .map .node.available::before { border-radius: 0; }
+.shell .mapframe .map .node:hover { transform: translateY(-8px); }
+.shell .mapframe .map .node:active {
+  transform: translateY(2px);
+  box-shadow: 0 0 0 3px var(--nd), 2px 2px 0 2px rgba(0, 0, 0, .62);
+}
+.shell .mapframe .map .node::after {
+  width: 36px;
+  height: 7px;
+  bottom: -19px;
+  border-radius: 0;
+  filter: none;
+}
+.shell .mapframe .map .node-label {
+  border-radius: 0;
+  color: #fff;
+  background: #20314a;
+  border: 2px solid rgba(255, 255, 255, .85);
+  font-family: ui-monospace, Menlo, Consolas, monospace;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .55);
+  text-shadow: 1px 1px 0 rgba(0, 0, 0, .8);
+}
+.shell .mapframe .map .start-marker {
+  border-radius: 0;
+  box-shadow: 3px 3px 0 rgba(0, 0, 0, .45);
+  animation: none;
+}
+.shell .mapframe .map .start-marker::after { display: none; }
+.shell .mapframe .lane-shadow,
+.shell .mapframe .lane-edge,
+.shell .mapframe .lane-base,
+.shell .mapframe .lane-core,
+.shell .mapframe .lane-done {
+  stroke-linecap: square;
+  stroke-linejoin: miter;
+}
+.shell .mapframe .lane-done { filter: none; }
+.shell .mapframe .mstar,
+.shell .mapframe .mstar.on { filter: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .shell .mapframe .map .node { transition: none; }
 }

@@ -26,6 +26,8 @@
 .adult .case-orbit-map::after {
   content: ''; position: absolute; inset: 0; z-index: 0; pointer-events: none;
   background:
+    repeating-linear-gradient(90deg, rgba(214, 181, 109, .055) 0 1px, transparent 1px 12px),
+    repeating-linear-gradient(0deg, rgba(214, 181, 109, .055) 0 1px, transparent 1px 12px),
     linear-gradient(#d6b56d, #d6b56d) top 8px left 8px / 24px 2px no-repeat,
     linear-gradient(#d6b56d, #d6b56d) top 8px left 8px / 2px 24px no-repeat,
     linear-gradient(#d6b56d, #d6b56d) top 8px right 8px / 24px 2px no-repeat,
