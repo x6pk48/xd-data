@@ -210,6 +210,97 @@
           ]
         }
       ]
+    },
+    {
+      id: 'deepfakes-adults', title: 'Deepfakes for adults', colour: '#536783',
+      ref: 'DF-01', subtitle: 'Review synthetic media before acting or sharing',
+      summary: 'A five-lesson pathway for checking sources, understanding uncertainty and choosing a harm-aware response.',
+      sources: ['Deepfakes Adults.pdf (provided course reading)'],
+      lessons: [
+        {
+          title: 'Pause and find the source',
+          articles: [
+            ['Part 1 of 8 · Set a careful goal', 'Use the supplied guide as a reference while you work through these eight short parts. Your task is not to prove a clip is real or fake by eye; it is to check what can be verified and avoid amplifying harm.', { kind: 'pdf', src: 'content/deepfakes-adults.pdf', title: 'Deepfakes Adults PDF' }],
+            ['Part 2 of 8 · Find the original source', 'Look for the earliest available upload, not just the post circulating now. Note who shared it, when, and whether it links to a source. Reposts and captions may remove context.', { kind: 'hot', parts: [['Original upload', 'Trace the earliest available source; check the account and date.'], ['Repost', 'A repost can omit provenance or change the original.'], ['Caption', 'Treat claims in captions as claims until checked.']] }]
+          ],
+          reflection: 'What is the earliest source you could verify, and what remains uncertain?',
+          exercise: [['A clip is reposted without a link', 'Look for the earliest available upload and note what you cannot verify.'], ['A caption names a person', 'Treat the caption as a claim until reliable sources support it.'], ['A voice message asks for urgent payment', 'Pause and verify through a contact route you already trust.']],
+          questions: [
+            ['mcq', 'A dramatic clip has no clear source. What is a sound first check?', ['Look for the earliest available source and its context', 'Forward it to ask a large group', 'Assume the caption is accurate', 'Decide from image quality alone'], 0, 'Start with provenance and context, not a caption or appearance.'],
+            ['tf', 'A realistic-looking clip proves that the recording is authentic.', false, 'Appearance alone cannot establish where a recording came from.'],
+            ['saferisky', 'You repost a clip before checking who first shared it.', 'risky', 'Reposting can amplify an unverified claim and remove context.'],
+            ['mcq', 'Several accounts repost the same original clip. What does that establish?', ['That the same clip circulated, not that the claim was independently confirmed', 'That every account verified the claim', 'That the clip is authentic', 'That the event happened as described'], 0, 'Copies of one source are not independent corroboration.'],
+            ['mcq', 'Which details help describe a source check?', ['Account, date, original link and what remains unknown', 'Only the number of views', 'A guess about the creator', 'A screenshot with no date'], 0, 'A concise source record makes the check more transparent.'],
+            ['tf', 'A high view count is a reliable way to verify a clip.', false, 'Popularity does not establish accuracy or authenticity.']
+          ]
+        },
+        {
+          title: 'Rebuild context and separate claims',
+          articles: [
+            ['Part 3 of 8 · Rebuild the context', 'Check whether the place, date, people and event match the claim. Seek trustworthy independent reporting or primary records. Multiple reposts of the same original are not independent confirmation.', { kind: 'flow', steps: [{ title: 'Find the earliest source', note: 'Look for the first available post or primary record.' }, { title: 'Check the details', note: 'Compare the date, place, people and event with the claim.' }, { title: 'Seek corroboration', note: 'Look for reliable sources independent of the original post.' }, { title: 'Note gaps', note: 'Record missing context instead of filling it with guesses.' }] }],
+            ['Part 4 of 8 · Separate observation from claim', 'Write down what you can directly observe, what is being alleged, and what remains unknown. A glitch or mismatch can prompt a closer check, but can also come from compression, editing, a poor recording or ordinary variation.', { kind: 'hot', parts: [['What is visible', 'Describe the observable feature without explaining its cause.'], ['What is claimed', 'Attribute the claim to its source; do not treat it as established fact.'], ['What is unknown', 'Keep unanswered questions visible until evidence addresses them.']] }]
+          ],
+          reflection: 'How would you distinguish what you observed from what the post claims?',
+          exercise: [['The date in a caption conflicts with reporting', 'Check the original post and note the mismatch without guessing why it occurred.'], ['A face edge looks unusual', 'Record the observation, then consider ordinary editing or compression too.'], ['The clip shows a real person but unclear event', 'Verify the setting and event separately from the person’s identity.']],
+          questions: [
+            ['mcq', 'What is the best way to verify a clip’s date and place?', ['Compare them with reliable independent sources or primary records', 'Trust the caption automatically', 'Ask only the account that reposted it', 'Use a detector score'], 0, 'Independent context can test whether the claim matches the event.'],
+            ['tf', 'One visual glitch proves that a clip is synthetic.', false, 'A visual clue can have several causes and is not proof by itself.'],
+            ['mcq', 'Which is an observation rather than an interpretation?', ['“The clip is blurry near the face”', '“The person is definitely lying”', '“This proves the whole story”', '“The event happened yesterday” without a source'], 0, 'Describe what can be seen separately from claims about why it happened.'],
+            ['saferisky', 'You note what is visible, attribute the caption’s claim, and list what remains unknown.', 'safe', 'Separating evidence and uncertainty avoids turning guesses into facts.'],
+            ['mcq', 'Why are several reposts of one upload not independent confirmation?', ['They may all rely on the same original source', 'They always add new evidence', 'They prove the event date', 'They remove the need for context'], 0, 'Independent corroboration should not merely repeat one source.'],
+            ['tf', 'A clip can be real but still be presented with a misleading caption or missing context.', true, 'Authenticity and the truth of a claim about a clip are separate questions.']
+          ]
+        },
+        {
+          title: 'Understand the limits of detection',
+          articles: [
+            ['Part 5 of 8 · Treat detectors as clues, not verdicts', 'AI-detection tools can produce false positives and false negatives. A score alone does not establish a clip’s origin, especially after editing or platform compression. Do not upload sensitive or private media to an untrusted detector.', { kind: 'hot', parts: [['Detector score', 'A score is not proof of authenticity or manipulation.'], ['Compression or edits', 'Processing can affect the signals a detector sees.'], ['Private media', 'Consider privacy and trust before uploading material to any tool.']] }]
+          ],
+          reflection: 'What would you say if a detector gave a confident score but reliable context was missing?',
+          exercise: [['A detector labels a clip “AI-made”', 'Treat that result as a lead to check, not a final verdict.'], ['A private recording is involved', 'Do not upload it to a tool unless its privacy and handling are appropriate.'], ['Two tools disagree', 'Record the disagreement and seek independent context.']],
+          questions: [
+            ['mcq', 'A detector gives a high score. What can you conclude?', ['The result is a clue, not proof of origin', 'The clip is definitely fake', 'The clip is definitely authentic', 'No other check is needed'], 0, 'Detector results are uncertain and need context.'],
+            ['tf', 'Detection tools can make both false-positive and false-negative errors.', true, 'A tool can misclassify real and synthetic media.'],
+            ['saferisky', 'You upload an identifiable private clip to an unknown detector without checking how it handles data.', 'risky', 'The tool may expose sensitive media or retain it unexpectedly.'],
+            ['mcq', 'A detector and a credible source disagree. What should you do?', ['Record the disagreement and check source, context and uncertainty', 'Choose whichever result sounds more certain', 'Post both results as proof', 'Ignore the source'], 0, 'Conflicting signals call for careful review, not a guess.'],
+            ['mcq', 'Why can compression matter to a detector?', ['It can change or remove signals the tool relies on', 'It proves a clip is synthetic', 'It confirms the caption', 'It identifies the original uploader'], 0, 'Processing can affect digital signals without proving how the clip was made.'],
+            ['tf', 'A detector score by itself settles whether a clip is genuine.', false, 'No score should replace source and context checks.']
+          ]
+        },
+        {
+          title: 'Protect people and report safely',
+          articles: [
+            ['Part 6 of 8 · Protect people before sharing', 'Pause before sending a clip that identifies someone, makes a serious allegation, or may be intimate or humiliating. Do not repost it to ask a crowd whether it is real. For immediate threats, use trusted local support or emergency routes as appropriate.', { kind: 'hot', parts: [['Intimate or humiliating', 'Do not forward or repost it; use an appropriate limited reporting route.'], ['Serious allegation', 'Avoid repeating the claim while its source and context are unverified.'], ['Urgent request', 'Verify through a known, independent contact route before acting.']] }],
+            ['Part 7 of 8 · Choose a proportionate next step', 'Do not download or forward harmful content. When safe, note the URL, account and time; use an appropriate platform or organisational reporting route, and share only details needed by people who can help.', { kind: 'flow', steps: [{ title: 'Pause distribution', note: 'Do not repost unverified or harmful material.' }, { title: 'Check immediate safety', note: 'If someone may be in immediate danger, contact appropriate local support.' }, { title: 'Use a suitable reporting route', note: 'Follow the platform, organisation or trusted support process.' }, { title: 'Limit what you retain', note: 'Record a link and time when appropriate; do not copy intimate material.' }] }]
+          ],
+          reflection: 'What is a safe way to report a harmful clip without spreading it further?',
+          exercise: [['A clip may be intimate or humiliating', 'Do not redistribute it; seek an appropriate, limited reporting route.'], ['A serious allegation is unverified', 'Avoid repeating the allegation while checking context.'], ['Someone may be in immediate danger', 'Use an appropriate local emergency or support route.']],
+          questions: [
+            ['mcq', 'What should you do with intimate or humiliating material?', ['Do not forward it; use an appropriate limited reporting route', 'Send it to friends for a vote', 'Post it with a warning', 'Upload it to several detectors'], 0, 'Redistributing it can compound harm.'],
+            ['tf', 'Adding “unverified” makes it safe to repost a harmful clip widely.', false, 'A warning does not prevent amplification or harm.'],
+            ['mcq', 'A voice message urgently requests money. What is a careful response?', ['Verify through a known contact method before acting', 'Call back using only the number in the message', 'Send a small amount first', 'Forward the recording publicly'], 0, 'Use an independent, previously trusted contact route.'],
+            ['saferisky', 'You note the post link and time, then report through an appropriate channel without forwarding the clip.', 'safe', 'A limited record can support reporting without wider distribution.'],
+            ['mcq', 'What should happen if a clip suggests immediate danger?', ['Use appropriate local emergency or trusted support routes', 'Wait for social media comments', 'Repost it to attract attention', 'Investigate alone by contacting the subject'], 0, 'Immediate safety takes priority over public speculation.'],
+            ['tf', 'A report should include only details necessary for the people handling it.', true, 'Limiting details reduces additional privacy exposure.']
+          ]
+        },
+        {
+          title: 'Practise and document a careful response',
+          articles: [
+            ['Part 8 of 8 · Practise a safer response', 'Apply the checks to each short scenario. In the discussion, explain what you could verify, what would remain uncertain, and how you would avoid spreading harm.', { kind: 'hot', parts: [['An urgent voice message asks for money', 'Use a known contact method to verify the request before acting.'], ['A clip has no clear source', 'Pause sharing and look for the original context and independent reporting.'], ['A synthetic likeness is shared without permission', 'Do not redistribute it; use an appropriate support or reporting route.']] }]
+          ],
+          reflection: 'For one scenario, record the source checked, what is known, what remains uncertain and your next safe step.',
+          exercise: [['The claim is confirmed by an independent source', 'Record what that source confirms without repeating unnecessary personal details.'], ['The claim remains unverified', 'Say what is unknown and do not share it as fact.'], ['The clip targets a private person', 'Avoid amplification and use a suitable support or reporting process.']],
+          questions: [
+            ['mcq', 'A clip remains unverified after checking. What should your note say?', ['What you checked, what remains unknown and that you did not share it as fact', 'That the most popular caption must be true', 'A guess about who created it', 'Only the detector score'], 0, 'A useful record distinguishes checks, uncertainty and action.'],
+            ['tf', 'If an independent source confirms one detail, every claim in the clip is confirmed.', false, 'Confirmation of one detail does not establish every claim.'],
+            ['saferisky', 'You write down the original source, independent checks, uncertainty and a limited next step.', 'safe', 'A concise record keeps observations and decisions clear.'],
+            ['mcq', 'A synthetic likeness is shared without the person’s permission. What is a safer response?', ['Do not redistribute it; use an appropriate support or reporting route', 'Forward it to prove it is harmful', 'Tag more people to ask for opinions', 'Add the person’s private details'], 0, 'Avoiding redistribution helps limit further harm.'],
+            ['mcq', 'What should you avoid including in a verification note?', ['Unnecessary personal details and unsupported conclusions', 'The source and date checked', 'Known uncertainties', 'The action taken'], 0, 'Keep records factual and proportionate.'],
+            ['tf', 'A careful response can leave a claim unresolved when evidence is insufficient.', true, 'It is safer to state uncertainty than to overclaim.']
+          ]
+        }
+      ]
     }
   ];
 
@@ -221,7 +312,7 @@
       const id = lessonIds[li], qids = lesson.questions.map((_, qi) => id + '-q' + (qi + 1));
       const steps = lesson.articles.map((a, ai) => ({
         type: 'article', title: a[0], text: a[1],
-        widget: ai === 1 ? { kind: 'flow', steps: lesson.flow.map(s => ({ title: s[0], note: s[1] })) } : undefined
+        widget: a[2] || (ai === 1 ? { kind: 'flow', steps: lesson.flow.map(s => ({ title: s[0], note: s[1] })) } : undefined)
       }));
       steps.push({
         type: 'article', title: 'Practice file · ' + track.ref + '-' + String(li + 1).padStart(2, '0'),
@@ -267,5 +358,5 @@
     { id: 'care', title: 'Human care oath', text: 'I will not treat an AI system as a substitute for a trusted person, safeguarding professional or qualified adviser.' },
     { id: 'fairness', title: 'Fairness and accountability oath', text: 'I will question uneven outcomes, make room for human review, and take responsibility for the systems I use.' }
   ];
-  content.course.blurb = '15 pathways, including 10 case files and two five-lesson adult tracks on responsible education AI and youth data-breach response.';
+  content.course.blurb = '16 pathways, including 10 case files and three five-lesson tracks on adult deepfakes, responsible education AI and youth data-breach response.';
 })(window);

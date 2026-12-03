@@ -274,7 +274,7 @@
         ['saferisky', 'Case decision: the response collects only necessary details and confirms who will follow up and when.', 'safe', 'Data minimisation and clear expectations support a safer process.'],
         ['mcq', 'How can a team learn from an incident?', ['Confirm the remedy worked and update the underlying controls', 'Close the ticket without checking', 'Blame the reporter', 'Remove the reporting route'], 0, 'Follow-up verifies the fix and reduces repeat failures.']
       ]
-    }
+    },
   ];
 
   function makeQuestion(id, spec) {
@@ -293,7 +293,7 @@
     const qids = c.questions.map((q, qi) => c.id + '-q' + (qi + 1));
     const steps = c.articles.map((a, ai) => ({
       type: 'article', title: a[0], text: a[1],
-      widget: ai === 2 ? { kind: 'flow', steps: c.flow.map(s => ({ title: s[0], note: s[1] })) } : undefined
+      widget: a[2] || (ai === 2 ? { kind: 'flow', steps: c.flow.map(s => ({ title: s[0], note: s[1] })) } : undefined)
     }));
     steps.push({
       type: 'article', title: c.ref + ' · ' + c.subtitle, text: c.summary + ' Review the evidence without assuming that one document proves the whole story.',
