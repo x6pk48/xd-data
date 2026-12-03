@@ -260,6 +260,10 @@ p { margin: 0; }
 
 /* ---------- widgets ---------- */
 .wgt { background: var(--surface); border: 2px solid var(--line); border-radius: 16px; padding: 14px; display: flex; flex-direction: column; gap: 12px; }
+.pdf-frame { display: block; width: 100%; height: 65vh; min-height: 360px; max-height: 680px; border: 2px solid var(--line); background: #fff; }
+.start-picker { display: flex; flex-direction: column; gap: 8px; margin-block: 14px; }
+.start-picker label { font-weight: 600; }
+.start-picker select { width: 100%; min-height: 48px; padding: 10px 12px; border: 2px solid var(--line); border-radius: 10px; background: var(--surface); color: var(--ink); }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; align-items: center; }
 .chip { border: 2px solid var(--line); border-bottom-width: 4px; background: var(--surface); border-radius: 12px; padding: 6px 10px; min-height: 44px; font-weight: 600; font-size: 15px; cursor: pointer; display: inline-flex; align-items: center; }
 .chip.hot { border: 2px dashed var(--gold); border-bottom-width: 2px; background: var(--surface); color: var(--ink); }
@@ -1056,7 +1060,7 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
   const root = document.getElementById('app');
   const KEY = 'xdata.v1';
   let C = null, LS = [], YLS = [], ALS = [], QB = {}, S = null;
-  const UI = { screen: 'route', yl: null, al: null, at: null, certName: '', certLessonId: null, certAwardId: null, confirmDelete: false, from: 'route', lastKey: '', lastView: '', installEvt: null, mood: 'happy' };
+  const UI = { screen: 'route', yl: null, al: null, at: null, certName: '', certLessonId: null, certAwardId: null, startLessonId: '', confirmDelete: false, from: 'route', lastKey: '', lastView: '', installEvt: null, mood: 'happy' };
   let WG = {}, wn = 0;
 
   const today = () => window.__XDATA_TODAY || L.dateKey(new Date());
@@ -1142,6 +1146,11 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
         '<p class="expl empty pw-read" aria-live="polite">Type to test. Nothing you type is saved or sent.</p>' +
         '<p class="small muted">A rough guide only. Never type a password you really use into any website or app.</p></div>';
     }
+    if (w.kind === 'pdf') {
+      const src = esc(w.src), title = esc(w.title || 'PDF lesson reading');
+      return '<div class="wgt pdf-wgt"><iframe class="pdf-frame" src="' + src + '" title="' + title + '" loading="lazy"></iframe>' +
+        '<a class="btn btn-outline btn-block" href="' + src + '" target="_blank" rel="noopener">Open full guide in a new tab</a></div>';
+    }
     return '';
   }
   function widgetUsed(el) {
@@ -1222,8 +1231,8 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
       '<button type="button" class="btn btn-block" data-act="route" data-r="youth">Play</button></div></section>' +
       '<section class="route-card adult-c" aria-label="18 and over">' + thumb('ai') +
       '<div class="rc-body"><div class="rc-top">' + A.bot() + '<div><h2>18 and over</h2><p class="small muted">The online course</p></div></div>' +
-      '<p>Explore 15 orbital pathways and open courtroom case files with detailed lessons, guided exercises and tests.</p>' +
-      '<div class="rc-feats"><span>' + icon('case') + '15 pathways</span><span>' + icon('check') + 'Case exercises</span><span>' + icon('shield') + 'Statement</span></div>' +
+      '<p>Explore 16 orbital pathways and open courtroom case files with detailed lessons, guided exercises and tests.</p>' +
+      '<div class="rc-feats"><span>' + icon('case') + '16 pathways</span><span>' + icon('check') + 'Case exercises</span><span>' + icon('shield') + 'Statement</span></div>' +
       '<button type="button" class="btn btn-course btn-block" data-act="route" data-r="adult">Start course</button></div></section>' +
       '</div><div class="route-foot">' + back + '<p>Pick the path for your age. We store an age band, never your date of birth. The full app will check age at sign-up.</p>' +
       '<button type="button" class="link" data-act="privacy">Privacy and your data</button>' + inst + '</div></div></div>';
@@ -1380,6 +1389,12 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
   function rCourse() {
     const units = allUnits().filter(u => ALS.some(l => l.unit === u.id)), cp = L.courseProgress(ALS, S);
     const btn = cp.pct === 0 ? 'Start course' : cp.pct === 100 ? 'Review course' : 'Continue learning';
+    const first = L.firstUnfinished(ALS, S);
+    const startLesson = ALS.find(l => l.id === UI.startLessonId) || (first && first.lesson) || ALS[0];
+    const startOptions = ALS.map(l => {
+      const u = unitOf(l);
+      return '<option value="' + esc(l.id) + '"' + (l.id === startLesson.id ? ' selected' : '') + '>' + esc(u.title + ' · ' + l.title) + '</option>';
+    }).join('');
     const weeks = units.map((u, wi) => {
       const rows = ALS.filter(l => l.unit === u.id).map(l => {
         const status = L.adultStatus(l, S), p = S.adult.progress[l.id] || {};
@@ -1398,7 +1413,10 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
         return '<div class="lrow"><div class="info"><b>' + esc(o.title) + '</b><span class="st">' + esc(o.text) + '</span></div><button type="button" class="btn ' + (chosen ? 'btn-outline' : 'btn-course') + '" data-act="oath" data-id="' + esc(o.id) + '" aria-pressed="' + chosen + '">' + (chosen ? 'Chosen' : 'Choose') + '</button></div>';
       }).join('') + '</div></section>';
     return '<div class="shell adult">' + ahead() + '<div class="banner pad"><div class="eyebrow">18+ · Courtroom case files</div><h1>' + esc(C.course.title) + '</h1><p>' + esc(C.course.blurb) + '</p>' +
-      '<div class="row">' + pbar(cp.pct, 'adult') + '<span>' + cp.pct + '%</span></div><button type="button" class="btn btn-course btn-block" data-act="continueA">' + btn + '</button></div>' +
+      '<div class="row">' + pbar(cp.pct, 'adult') + '<span>' + cp.pct + '%</span></div>' +
+      '<div class="start-picker"><label for="adult-start">Choose where to start</label><select id="adult-start" data-start-lesson>' + startOptions + '</select>' +
+      '<button type="button" class="btn btn-course btn-block" data-act="startSelected">Start selected lesson</button></div>' +
+      '<button type="button" class="btn btn-outline btn-block" data-act="continueA">' + btn + '</button></div>' +
       '<main class="main pad"><h2>Courtroom docket</h2>' + weeks + oaths + '<button type="button" class="link" data-act="privacy">Privacy and your data</button></main>' + tabbar('adult') + '</div>';
   }
   function bubbles(lesson, step, p) {
@@ -1619,6 +1637,13 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
     yleave() { UI.screen = 'learn'; render(); },
     yretry() { startYouth(UI.yl.id); },
     /* 18+ */
+    startSelected() {
+      const select = document.getElementById('adult-start');
+      const selectedId = UI.startLessonId || (select && select.value);
+      const lesson = ALS.find(l => l.id === selectedId);
+      if (!lesson) { toast('Choose a starting lesson from the list.'); return; }
+      openAdult(lesson.id);
+    },
     continueA() { const f = L.firstUnfinished(ALS, S); if (f) openAdult(f.lesson.id, f.step); else openAdult(ALS[0].id, 0); },
     openA(el) {
       const l = lessonById(el.dataset.id);
@@ -1718,6 +1743,10 @@ textarea.cbox { width: 100%; min-height: 130px; padding: 10px 12px; border: 2px 
   });
   root.addEventListener('input', e => { const k = e.target.dataset && e.target.dataset.in; if (k && INPUT[k]) INPUT[k](e.target); });
   root.addEventListener('change', e => {
+    if (e.target.dataset && e.target.dataset.startLesson !== undefined) {
+      UI.startLessonId = e.target.value;
+      return;
+    }
     const id = e.target.dataset && e.target.dataset.meter; if (!id) return;
     const w = WG[id], wrap = e.target.closest('.wgt');
     const boxes = wrap.querySelectorAll('input[data-meter]');
